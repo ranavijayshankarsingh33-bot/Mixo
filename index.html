@@ -1,16 +1,70 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mixo AI</title>
+<title>Mixo AI</title><style>
+* {
+  box-sizing: border-box;
+}
 
-<style>
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   background: #f5f7fb;
+  color: #202c45;
 }
+
+/* Welcome Screen */
+#welcome {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  background: #f5f7fb;
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #245be8;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+#welcome h1 {
+  font-size: 32px;
+  margin: 10px;
+}
+
+#welcome p {
+  color: #667085;
+  font-size: 16px;
+}
+
+#getStarted {
+  background: #245be8;
+  color: white;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 25px;
+  font-size: 17px;
+  margin-top: 25px;
+}
+
+/* Main App */
+#app {
+  display: none;
+}
+
 header {
   background: #202c45;
   color: white;
@@ -18,17 +72,22 @@ header {
   font-size: 23px;
   font-weight: bold;
 }
+
 #mode {
   margin: 15px;
   padding: 12px;
   width: calc(100% - 30px);
   border-radius: 8px;
+  border: 1px solid #ccc;
+  background: white;
 }
+
 #chat {
   padding: 15px;
-  height: 65vh;
+  height: calc(100vh - 180px);
   overflow-y: auto;
 }
+
 .message {
   background: white;
   padding: 12px;
@@ -36,54 +95,146 @@ header {
   margin: 10px 0;
   max-width: 85%;
   white-space: pre-wrap;
+  line-height: 1.5;
 }
+
 .user {
   background: #d7f8df;
   margin-left: auto;
 }
+
 #bottom {
   display: flex;
   padding: 10px;
-  gap: 8px;
+  gap: 7px;
+  background: white;
+  position: sticky;
+  bottom: 0;
 }
-input {
+
+#message {
   flex: 1;
+  min-width: 0;
   padding: 13px;
   border: 1px solid #ccc;
   border-radius: 20px;
+  font-size: 15px;
 }
+
 button {
   background: #245be8;
   color: white;
   border: none;
-  padding: 12px 18px;
+  padding: 12px 15px;
   border-radius: 20px;
+  cursor: pointer;
 }
-</style>
-</head>
 
-<body>
+#mic {
+  background: #202c45;
+  font-size: 18px;
+}
 
-<header> Mixo AI </header>
+#speakToggle {
+  margin: 0 15px 10px;
+  padding: 8px 12px;
+  background: #202c45;
+}
+</style></head><body><!-- Welcome Screen --><section id="welcome">  <div class="logo">M</div>  <h1>Welcome to Mixo AI</h1>  <p>Your personal AI assistant</p>  <p>Ask anything. Learn anything. Create anything.</p>  <button id="getStarted" onclick="openApp()">
+    Get Started →
+  </button></section><!-- Main App --><div id="app">  <header>Mixo AI</header>  <select id="mode">
+    <option value="normal">AI Assistant</option>
+    <option value="business">Business Assistant</option>
+  </select>  <div id="chat">
+    <div class="message">
+      Welcome to Mixo AI! How can I help you?
+    </div>
+  </div>  <button id="speakToggle" onclick="toggleSpeech()">
+    🔊 Voice Reply: ON
+  </button>  <div id="bottom"><button id="mic" onclick="startListening()">🎤</button>
 
-<select id="mode">
-  <option value="normal">AI Assistant</option>
-  <option value="business">Business Assistant</option>
-</select>
+<input
+  id="message"
+  placeholder="Ask Mixo anything..."
+>
 
-<div id="chat">
-  <div class="message">Welcome to Mixo AI! How can I help you?</div>
-</div>
+<button onclick="sendMessage()">Send</button>
 
-<div id="bottom">
-  <input id="message" placeholder="Ask Mixo anything...">
-  <button onclick="sendMessage()">Send</button>
-</div>
+  </div></div><script>
 
-<script>
+function openApp() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("app").style.display = "block";
+}
+
+let voiceReply = true;
+
+function toggleSpeech() {
+  voiceReply = !voiceReply;
+
+  document.getElementById("speakToggle").textContent =
+    voiceReply ? "🔊 Voice Reply: ON" : "🔇 Voice Reply: OFF";
+
+  if (!voiceReply && window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+  }
+}
+
+function speak(text) {
+  if (!voiceReply || !window.speechSynthesis) return;
+
+  window.speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "hi-IN";
+  speech.rate = 1;
+
+  window.speechSynthesis.speak(speech);
+}
+
+function startListening() {
+
+  const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!SpeechRecognition) {
+    alert("Voice input is not supported in this browser. Try Chrome.");
+    return;
+  }
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "hi-IN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  recognition.onstart = function() {
+    document.getElementById("mic").textContent = "🔴";
+  };
+
+  recognition.onresult = function(event) {
+    const spokenText = event.results[0][0].transcript;
+
+    document.getElementById("message").value = spokenText;
+  };
+
+  recognition.onerror = function() {
+    alert("Microphone error. Please check microphone permission.");
+  };
+
+  recognition.onend = function() {
+    document.getElementById("mic").textContent = "🎤";
+  };
+
+  recognition.start();
+}
+
 async function sendMessage() {
+
   const input = document.getElementById("message");
   const chat = document.getElementById("chat");
+
   const message = input.value.trim();
 
   if (!message) return;
@@ -91,6 +242,7 @@ async function sendMessage() {
   const userDiv = document.createElement("div");
   userDiv.className = "message user";
   userDiv.textContent = message;
+
   chat.appendChild(userDiv);
 
   input.value = "";
@@ -98,11 +250,13 @@ async function sendMessage() {
   const loading = document.createElement("div");
   loading.className = "message";
   loading.textContent = "Mixo is thinking...";
+
   chat.appendChild(loading);
 
   chat.scrollTop = chat.scrollHeight;
 
   try {
+
     const response = await fetch(
       "https://mixo-10.onrender.com/chat",
       {
@@ -118,15 +272,37 @@ async function sendMessage() {
     );
 
     const data = await response.json();
-    loading.textContent = data.reply || data.error || "No response received.";
+
+    if (!response.ok) {
+      throw new Error(data.error || "Server error");
+    }
+
+    const reply = data.reply || "No response received.";
+
+    loading.textContent = reply;
+
+    speak(reply);
 
   } catch (error) {
-    loading.textContent = "Connection error. Please try again.";
+
+    loading.textContent =
+      "Mixo AI is temporarily unavailable. Please try again.";
+
+    console.error(error);
+
   }
 
   chat.scrollTop = chat.scrollHeight;
 }
-</script>
 
-</body>
+document.getElementById("message").addEventListener(
+  "keydown",
+  function(event) {
+    if (event.key === "Enter") {
+      sendMessage();
+    }
+  }
+);
+
+</script></body>
 </html>
