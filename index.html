@@ -1,6 +1,5 @@
 <!DOCTYPE html><html lang="en">
 <head>
- <meta name="google-site-verification" content="MiGXL-gjiaH7EAWwnBW2YH0YK9EziREPGwhILO0MAyY" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mixo AI</title><style>
@@ -13,6 +12,47 @@ body{
  color:#202c45;
 }
 
+button{cursor:pointer}
+
+/* Logo */
+.logo{
+ width:85px;
+ height:85px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#245be8,#6945ed);
+ color:white;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:38px;
+ font-weight:bold;
+}
+
+.logoBtn{
+ width:40px;
+ height:40px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#245be8,#6945ed);
+ color:white;
+ font-size:21px;
+ font-weight:bold;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border:0;
+ padding:0;
+ flex-shrink:0;
+}
+
+.rotating{
+ animation:rotateLogo 1.5s linear infinite;
+}
+
+@keyframes rotateLogo{
+ from{transform:rotate(0deg)}
+ to{transform:rotate(360deg)}
+}
+
 /* Welcome */
 #welcome{
  min-height:100vh;
@@ -22,18 +62,6 @@ body{
  justify-content:center;
  text-align:center;
  padding:25px;
-}
-
-.logo{
- width:85px;height:85px;
- border-radius:50%;
- background:#245be8;
- color:white;
- display:flex;
- align-items:center;
- justify-content:center;
- font-size:35px;
- font-weight:bold;
 }
 
 #getStarted{
@@ -55,16 +83,50 @@ body{
  color:white;
  display:flex;
  align-items:center;
- padding:0 15px;
- gap:15px;
- font-size:21px;
+ padding:0 12px;
+ gap:12px;
+ font-size:20px;
  font-weight:bold;
+ position:relative;
+ z-index:8;
 }
 
 #menuBtn{
  background:transparent;
- font-size:26px;
+ font-size:25px;
  padding:5px;
+ color:white;
+ border:0;
+}
+
+/* Assistant popup */
+#assistantMenu{
+ display:none;
+ position:absolute;
+ top:55px;
+ left:55px;
+ width:235px;
+ background:white;
+ box-shadow:0 5px 25px #0003;
+ border-radius:13px;
+ padding:10px;
+ z-index:30;
+}
+
+#assistantMenu button{
+ display:block;
+ width:100%;
+ background:white;
+ color:#202c45;
+ border:0;
+ border-radius:9px;
+ text-align:left;
+ padding:13px;
+ font-size:15px;
+}
+
+#assistantMenu button:active{
+ background:#e8efff;
 }
 
 .layout{
@@ -92,6 +154,7 @@ body{
  margin-bottom:7px;
  padding:13px;
  font-size:15px;
+ border:0;
 }
 
 .sideBtn:active{background:#e8efff}
@@ -102,12 +165,6 @@ body{
  border:1px solid #ddd;
  border-radius:9px;
  margin:8px 0;
-}
-
-.sideHeading{
- color:#667085;
- font-size:13px;
- margin:12px 5px;
 }
 
 #historyList{display:none}
@@ -123,6 +180,7 @@ body{
  overflow:hidden;
  text-overflow:ellipsis;
  white-space:nowrap;
+ border:0;
 }
 
 .historyItem.active{background:#e8efff}
@@ -177,6 +235,9 @@ body{
  margin:5px 15px;
  padding:9px 12px;
  background:#202c45;
+ color:white;
+ border:0;
+ border-radius:20px;
 }
 
 #bottom{
@@ -196,22 +257,21 @@ body{
  font-size:15px;
 }
 
-button{
+#bottom button{
  background:#245be8;
  color:white;
  border:0;
- padding:12px 15px;
  border-radius:20px;
- cursor:pointer;
+ padding:12px 15px;
 }
 
-#mic{background:#202c45;font-size:18px}
+#mic{background:#202c45!important}
 
-/* Long Press Menu */
+/* Message Menu */
 #messageMenu{
  display:none;
  position:fixed;
- z-index:20;
+ z-index:40;
  background:white;
  box-shadow:0 4px 20px #0003;
  border-radius:12px;
@@ -225,12 +285,9 @@ button{
  text-align:left;
  background:white;
  color:#202c45;
+ border:0;
  border-radius:7px;
  padding:12px;
-}
-
-#messageMenu button:active{
- background:#e8efff;
 }
 
 #overlay{
@@ -261,59 +318,54 @@ button{
  <p>Your personal AI assistant</p>
  <p>Ask anything. Learn anything. Create anything.</p>
  <button id="getStarted" onclick="openApp()">Get Started →</button>
-</section><!-- App --><div id="app"> <header class="topbar">
-  <button id="menuBtn" onclick="toggleSidebar()">☰</button>
-  Mixo AI
- </header> <div class="layout">  <!-- Sidebar -->  <aside id="sidebar"><button class="sideBtn" onclick="newChat()">＋ New Chat</button>
+</section><!-- App --><div id="app"><header class="topbar">
+ <button id="menuBtn" onclick="toggleSidebar()">☰</button><button class="logoBtn" id="topLogo" onclick="toggleAssistantMenu()">M</button>
 
+Mixo AI
+
+ <div id="assistantMenu">
+  <button onclick="selectMode('normal')">🤖 Assistant</button>
+  <button onclick="selectMode('business')">💼 Business Assistant</button>
+  <button onclick="selectMode('coding')">💻 Coding Assistant</button>
+  <button onclick="selectMode('trading')">📈 Trading Assistant</button>
+  <button onclick="selectMode('study')">📚 Study Assistant</button>
+ </div>
+</header><div class="layout"><aside id="sidebar"><button class="sideBtn" onclick="newChat()">＋ New Chat</button>
 <button class="sideBtn" onclick="toggleHistory()">🕘 History</button>
-
 <button class="sideBtn" onclick="focusSearch()">🔍 Search Chats</button>
 
-<input id="searchBox"
-placeholder="Search chats..."
-oninput="showHistory()">
+<input id="searchBox" placeholder="Search chats..." oninput="showHistory()"><div id="historyList"></div><div id="sidebarBottom"><button class="sideBtn" onclick="selectMode('normal')">🤖 Assistant</button>
+<button class="sideBtn" onclick="selectMode('business')">💼 Business Assistant</button>
+<button class="sideBtn" onclick="selectMode('coding')">💻 Coding Assistant</button>
+<button class="sideBtn" onclick="selectMode('trading')">📈 Trading Assistant</button>
+<button class="sideBtn" onclick="selectMode('study')">📚 Study Assistant</button>
 
-   <div id="historyList"></div>   <div id="sidebarBottom"><button class="sideBtn" onclick="selectMode('normal')">
- 🤖 AI Assistant
-</button>
+<button class="sideBtn" onclick="showImages()">🖼️ Images</button>
+<button class="sideBtn" onclick="showSettings()">⚙️ Settings</button>
+<button class="sideBtn" onclick="showHelp()">❓ Help</button>
 
-<button class="sideBtn" onclick="selectMode('business')">
- 💼 Business Assistant
-</button>
+</div>
+</aside><main id="main"><select id="mode" onchange="changeMode()">
+ <option value="normal">🤖 Assistant</option>
+ <option value="business">💼 Business Assistant</option>
+ <option value="coding">💻 Coding Assistant</option>
+ <option value="trading">📈 Trading Assistant</option>
+ <option value="study">📚 Study Assistant</option>
+</select><div id="chat"></div><button id="speakToggle" onclick="toggleSpeech()">🔊 Voice Reply: ON</button>
 
-<button class="sideBtn" onclick="showImages()">
- 🖼️ Images
-</button>
-
-<button class="sideBtn" onclick="showSettings()">
- ⚙️ Settings
-</button>
-
-<button class="sideBtn" onclick="showHelp()">
- ❓ Help
-</button>
-
-   </div>
-  </aside>  <!-- Chat -->  <main id="main">   <select id="mode">
-    <option value="normal">AI Assistant</option>
-    <option value="business">Business Assistant</option>
-   </select>   <div id="chat"></div>   <button id="speakToggle" onclick="toggleSpeech()">
-    🔊 Voice Reply: ON
-   </button>   <div id="bottom">
-    <button id="mic" onclick="startListening()">🎤</button>
-    <input id="message" placeholder="Ask Mixo anything...">
-    <button onclick="sendMessage()">Send</button>
-   </div>  </main>
- </div>
-</div><!-- Message Menu --><div id="overlay" onclick="closeMessageMenu()"></div><div id="messageMenu">
+<div id="bottom">
+ <button id="mic" onclick="startListening()">🎤</button>
+ <input id="message" placeholder="Ask Mixo anything...">
+ <button onclick="sendMessage()">Send</button>
+</div></main>
+</div>
+</div><div id="overlay" onclick="closeMessageMenu()"></div><div id="messageMenu">
  <button onclick="copyMessage()">📋 Copy</button>
  <button onclick="editMessage()">✏️ Edit Message</button>
  <button onclick="selectText()">🔤 Select Text</button>
  <button onclick="shareMessage()">📤 Share Message</button>
 </div><script>
 
-/* Data */
 let conversations=[];
 let currentChatId=null;
 let voiceReply=true;
@@ -324,9 +376,7 @@ let longPressTimer=null;
 function loadHistory(){
  try{
   conversations=JSON.parse(localStorage.getItem("mixoHistory")||"[]");
- }catch(e){
-  conversations=[];
- }
+ }catch(e){conversations=[]}
 }
 
 function saveHistory(){
@@ -341,11 +391,9 @@ function createId(){
  return Date.now().toString()+Math.random().toString(36).slice(2);
 }
 
-/* Open App */
 function openApp(){
  document.getElementById("welcome").style.display="none";
  document.getElementById("app").style.display="block";
-
  loadHistory();
 
  if(conversations.length){
@@ -355,7 +403,6 @@ function openApp(){
  }
 }
 
-/* New Chat */
 function newChat(){
  const chat={
   id:createId(),
@@ -366,33 +413,27 @@ function newChat(){
 
  conversations.unshift(chat);
  currentChatId=chat.id;
-
  document.getElementById("mode").value="normal";
-
  renderMessages();
  saveHistory();
  showHistory();
  closeSidebar();
 }
 
-/* Open Chat */
 function openChat(id){
  const found=conversations.find(c=>c.id===id);
  if(!found)return;
 
  currentChatId=id;
  document.getElementById("mode").value=found.mode||"normal";
-
  renderMessages();
  showHistory();
  closeSidebar();
 }
 
-/* Render Messages */
 function renderMessages(){
  const box=document.getElementById("chat");
  box.innerHTML="";
-
  const current=getCurrentChat();
  if(!current)return;
 
@@ -405,7 +446,6 @@ function renderMessages(){
  }
 }
 
-/* Add Message */
 function addMessageToScreen(text,isUser,index){
  const div=document.createElement("div");
  div.className="message"+(isUser?" user":"");
@@ -413,18 +453,11 @@ function addMessageToScreen(text,isUser,index){
 
  if(isUser && index>=0){
   div.addEventListener("touchstart",()=>{
-   longPressTimer=setTimeout(()=>{
-    openMessageMenu(index,div);
-   },600);
+   longPressTimer=setTimeout(()=>openMessageMenu(index,div),600);
   });
 
-  div.addEventListener("touchend",()=>{
-   clearTimeout(longPressTimer);
-  });
-
-  div.addEventListener("touchmove",()=>{
-   clearTimeout(longPressTimer);
-  });
+  div.addEventListener("touchend",()=>clearTimeout(longPressTimer));
+  div.addEventListener("touchmove",()=>clearTimeout(longPressTimer));
 
   div.addEventListener("contextmenu",event=>{
    event.preventDefault();
@@ -435,7 +468,32 @@ function addMessageToScreen(text,isUser,index){
  document.getElementById("chat").appendChild(div);
 }
 
-/* History */
+function toggleAssistantMenu(){
+ const menu=document.getElementById("assistantMenu");
+ menu.style.display=menu.style.display==="block"?"none":"block";
+}
+
+function selectMode(value){
+ document.getElementById("mode").value=value;
+ document.getElementById("assistantMenu").style.display="none";
+
+ const current=getCurrentChat();
+ if(current){
+  current.mode=value;
+  saveHistory();
+ }
+
+ closeSidebar();
+}
+
+function changeMode(){
+ const current=getCurrentChat();
+ if(current){
+  current.mode=document.getElementById("mode").value;
+  saveHistory();
+ }
+}
+
 function toggleHistory(){
  const list=document.getElementById("historyList");
  list.style.display=list.style.display==="block"?"none":"block";
@@ -445,7 +503,6 @@ function toggleHistory(){
 function showHistory(){
  const list=document.getElementById("historyList");
  const search=document.getElementById("searchBox").value.toLowerCase();
-
  list.innerHTML="";
 
  conversations
@@ -464,7 +521,6 @@ function focusSearch(){
  document.getElementById("searchBox").focus();
 }
 
-/* Sidebar */
 function toggleSidebar(){
  document.getElementById("sidebar").classList.toggle("open");
 }
@@ -473,13 +529,6 @@ function closeSidebar(){
  document.getElementById("sidebar").classList.remove("open");
 }
 
-/* Modes */
-function selectMode(value){
- document.getElementById("mode").value=value;
- closeSidebar();
-}
-
-/* Other Options */
 function showImages(){
  alert("Mixo Images feature is coming soon!");
 }
@@ -498,13 +547,10 @@ function openMessageMenu(index,element){
  selectedMessageElement=element;
 
  const menu=document.getElementById("messageMenu");
- const overlay=document.getElementById("overlay");
-
+ document.getElementById("overlay").style.display="block";
  menu.style.display="block";
- overlay.style.display="block";
 
  const rect=element.getBoundingClientRect();
-
  menu.style.left=Math.max(10,Math.min(rect.left,window.innerWidth-200))+"px";
  menu.style.top=Math.max(10,Math.min(rect.top,window.innerHeight-210))+"px";
 }
@@ -520,12 +566,10 @@ function copyMessage(){
 
  const text=current.messages[selectedMessageIndex].text;
 
- if(navigator.clipboard && navigator.clipboard.writeText){
+ if(navigator.clipboard){
   navigator.clipboard.writeText(text)
-   .then(()=>alert("Message copied!"))
-   .catch(()=>alert("Please select and copy the message."));
- }else{
-  alert("Please select and copy the message.");
+  .then(()=>alert("Message copied!"))
+  .catch(()=>alert("Please select and copy the message."));
  }
 
  closeMessageMenu();
@@ -536,12 +580,9 @@ function editMessage(){
  if(!current)return;
 
  const msg=current.messages[selectedMessageIndex];
-
  document.getElementById("message").value=msg.text;
 
- /* Remove this message and later replies */
  current.messages=current.messages.slice(0,selectedMessageIndex);
-
  saveHistory();
  renderMessages();
 
@@ -567,22 +608,19 @@ async function shareMessage(){
  if(!current)return;
 
  const text=current.messages[selectedMessageIndex].text;
-
  closeMessageMenu();
 
  if(navigator.share){
-  try{
-   await navigator.share({text:text});
-  }catch(e){}
- }else{
-  copyMessage();
+  try{await navigator.share({text:text})}catch(e){}
+ }else if(navigator.clipboard){
+  await navigator.clipboard.writeText(text);
+  alert("Copied!");
  }
 }
 
-/* Voice Reply */
+/* Voice */
 function toggleSpeech(){
  voiceReply=!voiceReply;
-
  document.getElementById("speakToggle").textContent=
  voiceReply?"🔊 Voice Reply: ON":"🔇 Voice Reply: OFF";
 
@@ -603,7 +641,6 @@ function speak(text){
  window.speechSynthesis.speak(speech);
 }
 
-/* Voice Input */
 function startListening(){
  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 
@@ -634,6 +671,11 @@ function startListening(){
  };
 
  recognition.start();
+}
+
+/* AI Logo Animation */
+function setLogoLoading(loading){
+ document.getElementById("topLogo").classList.toggle("rotating",loading);
 }
 
 /* Send Message */
@@ -674,6 +716,8 @@ async function sendMessage(){
  document.getElementById("chat").scrollTop=
  document.getElementById("chat").scrollHeight;
 
+ setLogoLoading(true);
+
  try{
 
   const response=await fetch(
@@ -711,13 +755,14 @@ async function sendMessage(){
   loading.textContent="Mixo AI is temporarily unavailable. Please try again.";
   console.error(error);
 
+ }finally{
+  setLogoLoading(false);
  }
 
  document.getElementById("chat").scrollTop=
  document.getElementById("chat").scrollHeight;
 }
 
-/* Enter to Send */
 document.getElementById("message").addEventListener("keydown",event=>{
  if(event.key==="Enter"){
   sendMessage();
