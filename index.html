@@ -1,8 +1,11 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mixo AI</title><style>
+<title>Mixo AI</title>
+
+<style>
 *{box-sizing:border-box}
 
 body{
@@ -14,42 +17,103 @@ body{
 
 button{cursor:pointer}
 
-/* Mixo Logo - No Text */
+/* 3D MIXO LOGO */
 .brandLogo,.logoBtn{
- background:linear-gradient(135deg,#00baff,#0754ff,#831cff);
+ background:linear-gradient(135deg,#05c7ff 0%,#0750ff 48%,#8c00ff 100%);
  display:flex;
  align-items:center;
  justify-content:center;
  flex-shrink:0;
+ position:relative;
+ overflow:hidden;
+ transform-style:preserve-3d;
 }
 
 .brandLogo{
- width:125px;
- height:125px;
- border-radius:27px;
- box-shadow:0 8px 25px #245be855;
+ width:170px;
+ height:170px;
+ border-radius:30%;
+ box-shadow:
+  0 15px 30px #003cff55,
+  inset 0 4px 10px #ffffff80,
+  inset 0 -9px 18px #2100a080;
+ animation:logoFloat 3s ease-in-out infinite,
+           logoGlow 2.5s ease-in-out infinite alternate;
 }
 
 .brandLogo svg{
  width:100%;
  height:100%;
+ overflow:visible;
+ filter:drop-shadow(0 7px 5px #0005);
+ animation:logoTilt 5s ease-in-out infinite;
+}
+
+.brandLogo::after{
+ content:"";
+ position:absolute;
+ top:-100%;
+ left:-80%;
+ width:45%;
+ height:300%;
+ background:linear-gradient(
+  90deg,
+  transparent,
+  #ffffff55,
+  transparent
+ );
+ transform:rotate(35deg);
+ animation:logoShine 4s ease-in-out infinite;
+ pointer-events:none;
 }
 
 .logoBtn{
  width:42px;
  height:42px;
  border:0;
- padding:5px;
+ padding:4px;
  border-radius:12px;
+ box-shadow:0 4px 12px #003cff55;
 }
 
 .logoBtn svg{
  width:100%;
  height:100%;
+ filter:drop-shadow(0 3px 3px #0005);
+}
+
+@keyframes logoFloat{
+ 0%,100%{
+  transform:translateY(0) rotateX(0deg);
+ }
+ 50%{
+  transform:translateY(-9px) rotateX(7deg);
+ }
+}
+
+@keyframes logoTilt{
+ 0%,100%{transform:rotateY(-5deg)}
+ 50%{transform:rotateY(5deg)}
+}
+
+@keyframes logoGlow{
+ from{
+  box-shadow:0 10px 22px #0055ff70,
+  inset 0 3px 8px #ffffff70;
+ }
+ to{
+  box-shadow:0 15px 38px #a000ffb0,
+  inset 0 3px 15px #ffffffa0;
+ }
+}
+
+@keyframes logoShine{
+ 0%,35%{left:-80%}
+ 75%,100%{left:150%}
 }
 
 .rotating{
- animation:rotateLogo 1.5s linear infinite;
+ animation:rotateLogo 1.5s linear infinite!important;
 }
 
 @keyframes rotateLogo{
@@ -76,6 +140,7 @@ button{cursor:pointer}
  border-radius:25px;
  font-size:17px;
  margin-top:25px;
+ box-shadow:0 5px 15px #245be855;
 }
 
 /* App */
@@ -138,7 +203,7 @@ button{cursor:pointer}
  height:calc(100vh - 60px);
 }
 
-/* Sidebar */
+/* Sidebar - UNCHANGED */
 #sidebar{
  width:280px;
  background:white;
@@ -316,33 +381,152 @@ button{cursor:pointer}
  }
  #sidebar.open{transform:translateX(0)}
 }
-</style></head><body><!-- Welcome / Entry --><section id="welcome"> <div class="brandLogo">
-  <svg viewBox="0 0 100 100">
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME / ENTRY -->
+<section id="welcome">
+
+ <div class="brandLogo">
+  <svg viewBox="0 0 512 512"
+       xmlns="http://www.w3.org/2000/svg">
+
    <defs>
-    <linearGradient id="leftM" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="whiteM" x1="0" y1="0" x2="1" y2="1">
      <stop offset="0%" stop-color="#ffffff"/>
-     <stop offset="100%" stop-color="#7deaff"/>
+     <stop offset="55%" stop-color="#ffffff"/>
+     <stop offset="100%" stop-color="#b5caff"/>
     </linearGradient>
-    <linearGradient id="rightM" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#ffffff"/>
-     <stop offset="100%" stop-color="#dcaaff"/>
+
+    <linearGradient id="blueM" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0%" stop-color="#00eaff"/>
+     <stop offset="100%" stop-color="#0070ff"/>
     </linearGradient>
+
+    <linearGradient id="purpleM" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0%" stop-color="#e36aff"/>
+     <stop offset="100%" stop-color="#7900ff"/>
+    </linearGradient>
+
+    <filter id="mShadow">
+     <feGaussianBlur stdDeviation="7"/>
+    </filter>
    </defs>
-   <path d="M12 70 L23 30 Q29 18 39 29 L50 44 L62 29 Q72 17 81 30 L91 70 Q93 82 81 78 L69 74 L61 47 L50 63 L39 47 L31 74 L19 78 Q8 81 12 70Z" fill="url(#leftM)"/>
-   <path d="M50 44 L62 29 Q72 17 81 30 L91 70 Q93 82 81 78 L69 74 L61 47 L50 63 L39 47Z" fill="url(#rightM)" opacity=".95"/>
-   <path d="M76 12 L79 20 L87 23 L79 26 L76 34 L73 26 L65 23 L73 20Z" fill="white"/>
+
+   <!-- M Shadow -->
+   <path
+    d="M65 280
+    C105 155 165 145 220 205
+    L256 245
+    L292 205
+    C347 145 407 155 447 280
+    L400 300
+    C375 220 350 205 320 240
+    L280 290
+    C265 308 247 308 232 290
+    L192 240
+    C162 205 137 220 112 300 Z"
+    fill="#000080"
+    opacity=".5"
+    filter="url(#mShadow)"
+    transform="translate(0 12)"
+   />
+
+   <!-- Left Blue 3D Side -->
+   <path
+    d="M65 280
+    C95 190 145 155 205 215
+    L250 260
+    L210 315
+    L170 270
+    C145 245 125 255 110 320
+    L85 390
+    C75 415 48 410 55 380 Z"
+    fill="url(#blueM)"
+   />
+
+   <!-- Right Purple 3D Side -->
+   <path
+    d="M447 280
+    C417 190 367 155 307 215
+    L262 260
+    L302 315
+    L342 270
+    C367 245 387 255 402 320
+    L427 390
+    C437 415 464 410 457 380 Z"
+    fill="url(#purpleM)"
+   />
+
+   <!-- Main White M -->
+   <path
+    d="M65 280
+    C105 155 165 145 220 205
+    L256 245
+    L292 205
+    C347 145 407 155 447 280
+    L400 300
+    C375 220 350 205 320 240
+    L280 290
+    C265 308 247 308 232 290
+    L192 240
+    C162 205 137 220 112 300 Z"
+    fill="url(#whiteM)"
+    stroke="#ffffff"
+    stroke-width="4"
+   />
+
+   <!-- M Gloss -->
+   <path
+    d="M150 190 Q190 165 220 205
+    L256 245 L292 205
+    Q322 165 362 190"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="9"
+    stroke-linecap="round"
+    opacity=".65"
+   />
+
+   <!-- Star -->
+   <path
+    d="M420 65
+    C430 105 440 115 480 125
+    C440 135 430 145 420 185
+    C410 145 400 135 360 125
+    C400 115 410 105 420 65Z"
+    fill="white"
+   />
+
   </svg>
- </div> <h1>Welcome to Mixo AI</h1>
+ </div>
+
+ <h1>Welcome to Mixo AI</h1>
  <p>Your personal AI assistant</p>
  <p>Ask anything. Learn anything. Create anything.</p>
- <button id="getStarted" onclick="openApp()">Get Started →</button></section><!-- App --><div id="app"><header class="topbar"><button id="menuBtn" onclick="toggleSidebar()">☰</button>
+ <button id="getStarted" onclick="openApp()">Get Started →</button>
+
+</section>
+
+<!-- APP -->
+<div id="app">
+
+<header class="topbar">
+
+ <button id="menuBtn" onclick="toggleSidebar()">☰</button>
 
  <button class="logoBtn" id="topLogo" onclick="toggleAssistantMenu()">
-  <svg viewBox="0 0 100 100">
-   <path d="M12 70 L23 30 Q29 18 39 29 L50 44 L62 29 Q72 17 81 30 L91 70 Q93 82 81 78 L69 74 L61 47 L50 63 L39 47 L31 74 L19 78 Q8 81 12 70Z" fill="white"/>
-   <path d="M76 12 L79 20 L87 23 L79 26 L76 34 L73 26 L65 23 L73 20Z" fill="#b9f4ff"/>
+  <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+   <path d="M65 280 C105 155 165 145 220 205 L256 245 L292 205 C347 145 407 155 447 280 L400 300 C375 220 350 205 320 240 L280 290 C265 308 247 308 232 290 L192 240 C162 205 137 220 112 300Z"
+    fill="white"/>
+   <path d="M420 65 C430 105 440 115 480 125 C440 135 430 145 420 185 C410 145 400 135 360 125 C400 115 410 105 420 65Z"
+    fill="#b9f4ff"/>
   </svg>
- </button>Mixo AI
+ </button>
+
+ Mixo AI
 
  <div id="assistantMenu">
   <button onclick="selectMode('normal')">🤖 Assistant</button>
@@ -351,43 +535,75 @@ button{cursor:pointer}
   <button onclick="selectMode('trading')">📈 Trading Assistant</button>
   <button onclick="selectMode('study')">📚 Study Assistant</button>
   <button onclick="selectMode('speaking')">🗣️ Speaking English</button>
- </div></header><div class="layout"><aside id="sidebar"><button class="sideBtn" onclick="newChat()">＋ New Chat</button>
-<button class="sideBtn" onclick="toggleHistory()">🕘 History</button>
-<button class="sideBtn" onclick="focusSearch()">🔍 Search Chats</button>
+ </div>
 
- <input id="searchBox" placeholder="Search chats..." oninput="showHistory()"> <div id="historyList"></div> <div id="sidebarBottom"><button class="sideBtn" onclick="selectMode('normal')">🤖 Assistant</button>
-<button class="sideBtn" onclick="selectMode('business')">💼 Business Assistant</button>
-<button class="sideBtn" onclick="selectMode('coding')">💻 Coding Assistant</button>
-<button class="sideBtn" onclick="selectMode('trading')">📈 Trading Assistant</button>
-<button class="sideBtn" onclick="selectMode('study')">📚 Study Assistant</button>
-<button class="sideBtn" onclick="selectMode('speaking')">🗣️ Speaking English</button>
+</header>
 
-<button class="sideBtn" onclick="showImages()">🖼️ Images</button>
-<button class="sideBtn" onclick="showSettings()">⚙️ Settings</button>
-<button class="sideBtn" onclick="showHelp()">❓ Help</button>
+<div class="layout">
+
+<aside id="sidebar">
+
+ <button class="sideBtn" onclick="newChat()">＋ New Chat</button>
+ <button class="sideBtn" onclick="toggleHistory()">🕘 History</button>
+ <button class="sideBtn" onclick="focusSearch()">🔍 Search Chats</button>
+
+ <input id="searchBox"
+        placeholder="Search chats..."
+        oninput="showHistory()">
+
+ <div id="historyList"></div>
+
+ <div id="sidebarBottom">
+
+  <button class="sideBtn" onclick="selectMode('normal')">🤖 Assistant</button>
+  <button class="sideBtn" onclick="selectMode('business')">💼 Business Assistant</button>
+  <button class="sideBtn" onclick="selectMode('coding')">💻 Coding Assistant</button>
+  <button class="sideBtn" onclick="selectMode('trading')">📈 Trading Assistant</button>
+  <button class="sideBtn" onclick="selectMode('study')">📚 Study Assistant</button>
+  <button class="sideBtn" onclick="selectMode('speaking')">🗣️ Speaking English</button>
+
+  <button class="sideBtn" onclick="showImages()">🖼️ Images</button>
+  <button class="sideBtn" onclick="showSettings()">⚙️ Settings</button>
+  <button class="sideBtn" onclick="showHelp()">❓ Help</button>
 
  </div>
-</aside><main id="main"> <select id="mode" onchange="changeMode()">
+</aside>
+
+<main id="main">
+
+ <select id="mode" onchange="changeMode()">
   <option value="normal">🤖 Assistant</option>
   <option value="business">💼 Business Assistant</option>
   <option value="coding">💻 Coding Assistant</option>
   <option value="trading">📈 Trading Assistant</option>
   <option value="study">📚 Study Assistant</option>
   <option value="speaking">🗣️ Speaking English</option>
- </select> <div id="chat"></div><button id="speakToggle" onclick="toggleSpeech()">🔊 Voice Reply: ON</button>
+ </select>
+
+ <div id="chat"></div>
+
+ <button id="speakToggle" onclick="toggleSpeech()">🔊 Voice Reply: ON</button>
 
  <div id="bottom">
   <button id="mic" onclick="startListening()">🎤</button>
   <input id="message" placeholder="Ask Mixo anything...">
   <button onclick="sendMessage()">Send</button>
- </div></main>
+ </div>
+
+</main>
 </div>
-</div><div id="overlay" onclick="closeMessageMenu()"></div><div id="messageMenu">
+</div>
+
+<div id="overlay" onclick="closeMessageMenu()"></div>
+
+<div id="messageMenu">
  <button onclick="copyMessage()">📋 Copy</button>
  <button onclick="editMessage()">✏️ Edit Message</button>
  <button onclick="selectText()">🔤 Select Text</button>
  <button onclick="shareMessage()">📤 Share Message</button>
-</div><script>
+</div>
+
+<script>
 
 let conversations=[];
 let currentChatId=null;
@@ -761,36 +977,4 @@ async function sendMessage(){
    throw new Error(data.error||"Server error");
   }
 
-  const reply=data.reply||"No response received.";
-
-  loading.textContent=reply;
-
-  current.messages.push({
-   text:reply,
-   user:false
-  });
-
-  saveHistory();
-  speak(reply);
-
- }catch(error){
-
-  loading.textContent="Mixo AI is temporarily unavailable. Please try again.";
-  console.error(error);
-
- }finally{
-  setLogoLoading(false);
- }
-
- document.getElementById("chat").scrollTop=
- document.getElementById("chat").scrollHeight;
-}
-
-document.getElementById("message").addEventListener("keydown",event=>{
- if(event.key==="Enter"){
-  sendMessage();
- }
-});
-
-</script></body>
-</html>
+  const reply=da
