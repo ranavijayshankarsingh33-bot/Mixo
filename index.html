@@ -14,34 +14,41 @@ body{
 
 button{cursor:pointer}
 
-/* Logo */
-.logo{
+/* Mixo Brand Logo */
+.brandLogo{
  width:85px;
  height:85px;
- border-radius:50%;
- background:linear-gradient(135deg,#245be8,#6945ed);
- color:white;
+ border-radius:23%;
+ background:linear-gradient(135deg,#245be8,#6945ed,#9b50ed);
  display:flex;
  align-items:center;
  justify-content:center;
- font-size:38px;
- font-weight:bold;
+ box-shadow:0 6px 18px #6945ed55;
+ flex-shrink:0;
+}
+
+.brandLogo svg{
+ width:78%;
+ height:78%;
 }
 
 .logoBtn{
  width:40px;
  height:40px;
- border-radius:50%;
- background:linear-gradient(135deg,#245be8,#6945ed);
- color:white;
- font-size:21px;
- font-weight:bold;
+ border:0;
+ padding:0;
+ border-radius:23%;
+ background:linear-gradient(135deg,#245be8,#6945ed,#9b50ed);
  display:flex;
  align-items:center;
  justify-content:center;
- border:0;
- padding:0;
+ box-shadow:0 3px 10px #6945ed55;
  flex-shrink:0;
+}
+
+.logoBtn svg{
+ width:80%;
+ height:80%;
 }
 
 .rotating{
@@ -312,16 +319,22 @@ button{cursor:pointer}
  }
  #sidebar.open{transform:translateX(0)}
 }
-</style></head><body><!-- Welcome --><section id="welcome">
- <div class="logo">M</div>
- <h1>Welcome to Mixo AI</h1>
+</style></head><body><!-- Welcome --><section id="welcome"> <div class="brandLogo">
+  <svg viewBox="0 0 100 100">
+   <path d="M17 72 L17 28 Q17 19 26 25 L49 48 L72 25 Q83 17 83 30 L83 72 L68 72 L68 43 L50 62 L32 43 L32 72 Z" fill="white"/>
+   <path d="M76 12 L79 20 L87 23 L79 26 L76 34 L73 26 L65 23 L73 20 Z" fill="#b9f4ff"/>
+  </svg>
+ </div> <h1>Welcome to Mixo AI</h1>
  <p>Your personal AI assistant</p>
  <p>Ask anything. Learn anything. Create anything.</p>
- <button id="getStarted" onclick="openApp()">Get Started →</button>
-</section><!-- App --><div id="app"><header class="topbar">
- <button id="menuBtn" onclick="toggleSidebar()">☰</button><button class="logoBtn" id="topLogo" onclick="toggleAssistantMenu()">M</button>
+ <button id="getStarted" onclick="openApp()">Get Started →</button></section><!-- App --><div id="app"><header class="topbar"><button id="menuBtn" onclick="toggleSidebar()">☰</button>
 
-Mixo AI
+ <button class="logoBtn" id="topLogo" onclick="toggleAssistantMenu()">
+  <svg viewBox="0 0 100 100">
+   <path d="M17 72 L17 28 Q17 19 26 25 L49 48 L72 25 Q83 17 83 30 L83 72 L68 72 L68 43 L50 62 L32 43 L32 72 Z" fill="white"/>
+   <path d="M76 12 L79 20 L87 23 L79 26 L76 34 L73 26 L65 23 L73 20 Z" fill="#b9f4ff"/>
+  </svg>
+ </button>Mixo AI
 
  <div id="assistantMenu">
   <button onclick="selectMode('normal')">🤖 Assistant</button>
@@ -329,12 +342,11 @@ Mixo AI
   <button onclick="selectMode('coding')">💻 Coding Assistant</button>
   <button onclick="selectMode('trading')">📈 Trading Assistant</button>
   <button onclick="selectMode('study')">📚 Study Assistant</button>
- </div>
-</header><div class="layout"><aside id="sidebar"><button class="sideBtn" onclick="newChat()">＋ New Chat</button>
+ </div></header><div class="layout"><aside id="sidebar"><button class="sideBtn" onclick="newChat()">＋ New Chat</button>
 <button class="sideBtn" onclick="toggleHistory()">🕘 History</button>
 <button class="sideBtn" onclick="focusSearch()">🔍 Search Chats</button>
 
-<input id="searchBox" placeholder="Search chats..." oninput="showHistory()"><div id="historyList"></div><div id="sidebarBottom"><button class="sideBtn" onclick="selectMode('normal')">🤖 Assistant</button>
+ <input id="searchBox" placeholder="Search chats..." oninput="showHistory()"> <div id="historyList"></div> <div id="sidebarBottom"><button class="sideBtn" onclick="selectMode('normal')">🤖 Assistant</button>
 <button class="sideBtn" onclick="selectMode('business')">💼 Business Assistant</button>
 <button class="sideBtn" onclick="selectMode('coding')">💻 Coding Assistant</button>
 <button class="sideBtn" onclick="selectMode('trading')">📈 Trading Assistant</button>
@@ -344,20 +356,20 @@ Mixo AI
 <button class="sideBtn" onclick="showSettings()">⚙️ Settings</button>
 <button class="sideBtn" onclick="showHelp()">❓ Help</button>
 
-</div>
-</aside><main id="main"><select id="mode" onchange="changeMode()">
- <option value="normal">🤖 Assistant</option>
- <option value="business">💼 Business Assistant</option>
- <option value="coding">💻 Coding Assistant</option>
- <option value="trading">📈 Trading Assistant</option>
- <option value="study">📚 Study Assistant</option>
-</select><div id="chat"></div><button id="speakToggle" onclick="toggleSpeech()">🔊 Voice Reply: ON</button>
+ </div>
+</aside><main id="main"> <select id="mode" onchange="changeMode()">
+  <option value="normal">🤖 Assistant</option>
+  <option value="business">💼 Business Assistant</option>
+  <option value="coding">💻 Coding Assistant</option>
+  <option value="trading">📈 Trading Assistant</option>
+  <option value="study">📚 Study Assistant</option>
+ </select> <div id="chat"></div><button id="speakToggle" onclick="toggleSpeech()">🔊 Voice Reply: ON</button>
 
-<div id="bottom">
- <button id="mic" onclick="startListening()">🎤</button>
- <input id="message" placeholder="Ask Mixo anything...">
- <button onclick="sendMessage()">Send</button>
-</div></main>
+ <div id="bottom">
+  <button id="mic" onclick="startListening()">🎤</button>
+  <input id="message" placeholder="Ask Mixo anything...">
+  <button onclick="sendMessage()">Send</button>
+ </div></main>
 </div>
 </div><div id="overlay" onclick="closeMessageMenu()"></div><div id="messageMenu">
  <button onclick="copyMessage()">📋 Copy</button>
