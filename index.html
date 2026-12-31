@@ -1,992 +1,317 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mixo AI</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f5f7fb;
- color:#202c45;
-}
-
-button{cursor:pointer}
-
-/* ENTRY LOGO */
-.brandLogo,.logoBtn{
- background:linear-gradient(135deg,#05c7ff,#073bff 55%,#a000ff);
- display:flex;
- align-items:center;
- justify-content:center;
- flex-shrink:0;
- position:relative;
- overflow:hidden;
-}
-
-.brandLogo{
- width:175px;
- height:175px;
- border-radius:30%;
- box-shadow:0 12px 30px #003cff66,
- inset 0 4px 10px #ffffff80;
- animation:logoFloat 3s ease-in-out infinite;
-}
-
-.brandLogo svg{
- width:100%;
- height:100%;
- overflow:visible;
-}
-
-.logoBtn{
- width:42px;
- height:42px;
- border:0;
- padding:4px;
- border-radius:12px;
-}
-
-.logoBtn svg{
- width:100%;
- height:100%;
-}
-
-/* M DRAW ANIMATION */
-.drawM{
- fill:none;
- stroke:url(#mGradient);
- stroke-width:65;
- stroke-linecap:round;
- stroke-linejoin:round;
- stroke-dasharray:1100;
- stroke-dashoffset:1100;
- animation:drawLetter 3s ease forwards;
- filter:drop-shadow(0 5px 5px #0005);
-}
-
-@keyframes drawLetter{
- to{stroke-dashoffset:0}
-}
-
-/* COLOURED SIDES */
-.leftColor{
- fill:url(#blueGradient);
- opacity:0;
- animation:sideAppear .7s ease 2.5s forwards;
-}
-
-.rightColor{
- fill:url(#purpleGradient);
- opacity:0;
- animation:sideAppear .7s ease 2.5s forwards;
-}
-
-@keyframes sideAppear{
- to{opacity:1}
-}
-
-/* STAR */
-.star{
- fill:white;
- opacity:0;
- transform-origin:center;
- animation:starAppear .7s ease 3s forwards;
-}
-
-@keyframes starAppear{
- 0%{opacity:0;transform:scale(0)}
- 70%{opacity:1;transform:scale(1.25)}
- 100%{opacity:1;transform:scale(1)}
-}
-
-/* LOGO SHINE */
-.logoShine{
- position:absolute;
- top:-100%;
- left:-80%;
- width:45%;
- height:300%;
- background:linear-gradient(
-  90deg,transparent,#ffffff80,transparent
- );
- transform:rotate(35deg);
- animation:shine 1.5s ease 3.5s forwards;
- pointer-events:none;
-}
-
-@keyframes shine{
- to{left:150%}
-}
-
-@keyframes logoFloat{
- 0%,100%{transform:translateY(0)}
- 50%{transform:translateY(-7px)}
-}
-
-/* ENTRY TEXT */
-.entryText{
- opacity:0;
- animation:entryShow .8s ease 3.8s forwards;
-}
-
-@keyframes entryShow{
- to{opacity:1}
-}
-
-#getStarted{
- opacity:0;
- pointer-events:none;
- background:#245be8;
- color:white;
- border:0;
- padding:15px 35px;
- border-radius:25px;
- font-size:17px;
- margin-top:25px;
- box-shadow:0 5px 18px #245be866;
- animation:entryShow .8s ease 5s forwards;
- animation-fill-mode:forwards;
-}
-
-@keyframes rotateLogo{
- from{transform:rotate(0deg)}
- to{transform:rotate(360deg)}
-}
-
-.rotating{
- animation:rotateLogo 1.5s linear infinite!important;
-}
-
-/* WELCOME */
+body{margin:0;font-family:Arial,sans-serif;background:#f7f7f8;color:#171717}
+button{cursor:pointer;border:0;font:inherit}
 #welcome{
- min-height:100vh;
- display:flex;
- flex-direction:column;
- align-items:center;
- justify-content:center;
- text-align:center;
- padding:25px;
+ min-height:100vh;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;background:#f8faff;
+ overflow:hidden
 }
-
-/* APP */
-#app{display:none;height:100vh}
-
+.logoBox{
+ width:190px;height:190px;border-radius:43px;
+ background:linear-gradient(145deg,#79c9ff,#4568dc 48%,#7540b8);
+ box-shadow:0 20px 45px #334eaa55,inset 0 3px 8px #ffffff88;
+ display:grid;place-items:center;
+ animation:pop .8s ease both
+}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.logoBox svg{width:145px;height:145px;overflow:visible}
+.mRibbon{
+ fill:none;stroke:url(#mgrad);stroke-width:27;
+ stroke-linecap:round;stroke-linejoin:round;
+ stroke-dasharray:500;stroke-dashoffset:500;
+ animation:drawM 2.5s ease forwards;
+ filter:drop-shadow(3px 5px 2px #172b6b66)
+}
+@keyframes drawM{to{stroke-dashoffset:0}}
+.mHighlight{
+ fill:none;stroke:#ffffff;stroke-width:5;opacity:.8;
+ stroke-linecap:round;stroke-linejoin:round;
+ stroke-dasharray:500;stroke-dashoffset:500;
+ animation:drawM 2.5s ease forwards
+}
+.sparkle{opacity:0;animation:shine .8s ease 2.6s forwards}
+@keyframes shine{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:scale(1.3)}100%{opacity:.9;transform:scale(1)}}
+#welcome h1{
+ margin:30px 0 22px;font-size:30px;letter-spacing:.3px;
+ opacity:0;animation:appear .7s ease 3.5s forwards
+}
+@keyframes appear{to{opacity:1}}
+#getStarted{
+ padding:14px 34px;border-radius:30px;color:white;
+ background:#3478f6;font-weight:bold;font-size:16px;
+ opacity:0;pointer-events:none;animation:appear .7s ease 4.5s forwards;
+ box-shadow:0 5px 18px #3478f655
+}
+#app{display:none;height:100dvh;width:100%;overflow:hidden}
+.sidebar{
+ width:270px;height:100%;background:#fff;position:fixed;
+ left:0;top:0;z-index:5;display:flex;flex-direction:column;
+ padding:15px 12px;border-right:1px solid #eee;
+ transition:transform .25s
+}
+.sideTop{display:flex;align-items:center;justify-content:space-between;padding:5px 8px 18px}
+.sideTop strong{font-size:21px}
+.sideItem{
+ display:flex;align-items:center;gap:14px;padding:12px 10px;
+ border-radius:10px;font-size:15px;color:#222;
+ background:transparent;text-align:left;width:100%
+}
+.sideItem:hover,.sideItem.active{background:#eee}
+.sideTitle{font-weight:bold;padding:18px 8px 8px}
+.recents{overflow-y:auto;flex:1}
+.chatHistoryItem{
+ padding:11px 10px;border-radius:9px;font-size:14px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ cursor:pointer
+}
+.chatHistoryItem:hover{background:#eee}
+.sideBottom{padding-top:10px;border-top:1px solid #eee}
+.profile{display:flex;align-items:center;gap:12px;padding:10px}
+.avatar{width:34px;height:34px;border-radius:50%;background:#30465f;color:white;display:grid;place-items:center}
+.main{height:100%;margin-left:270px;display:flex;flex-direction:column}
 .topbar{
- height:60px;
- background:#202c45;
- color:white;
- display:flex;
- align-items:center;
- padding:0 12px;
- gap:12px;
- font-size:20px;
- font-weight:bold;
- position:relative;
- z-index:8;
+ height:58px;background:#fff;border-bottom:1px solid #eee;
+ display:flex;align-items:center;gap:12px;padding:0 16px
 }
-
-#menuBtn{
- background:transparent;
- font-size:25px;
- padding:5px;
- color:white;
- border:0;
+.menuBtn{font-size:23px;background:none}
+.brand{font-weight:bold;font-size:19px}
+.modeLabel{margin-left:auto;font-size:13px;color:#666}
+#messages{flex:1;overflow-y:auto;padding:20px 16px 110px}
+.welcomeChat{text-align:center;margin:15vh auto 20px;color:#333}
+.welcomeChat h2{font-size:27px}
+.message{max-width:780px;margin:18px auto;display:flex}
+.message.user{justify-content:flex-end}
+.bubble{padding:12px 16px;border-radius:18px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-width:85%}
+.user .bubble{background:#d9fdd3}
+.bot .bubble{background:#fff;border:1px solid #eee}
+.composerWrap{
+ position:fixed;bottom:0;left:270px;right:0;
+ background:linear-gradient(transparent,#f7f7f8 20%);
+ padding:18px 16px 20px
 }
-
-/* ASSISTANT POPUP */
-#assistantMenu{
- display:none;
- position:absolute;
- top:55px;
- left:55px;
- width:250px;
- background:white;
- box-shadow:0 5px 25px #0003;
- border-radius:13px;
- padding:10px;
- z-index:30;
+.composer{
+ max-width:820px;margin:auto;background:#fff;border:1px solid #ddd;
+ border-radius:25px;padding:8px 10px;display:flex;align-items:flex-end;
+ box-shadow:0 2px 12px #0000000c
 }
-
-#assistantMenu button{
- display:block;
- width:100%;
- background:white;
- color:#202c45;
- border:0;
- border-radius:9px;
- text-align:left;
- padding:13px;
- font-size:15px;
-}
-
-#assistantMenu button:active{
- background:#e8efff;
-}
-
-.layout{
- display:flex;
- height:calc(100vh - 60px);
-}
-
-/* SIDEBAR - SAME OPTIONS */
-#sidebar{
- width:280px;
- background:white;
- border-right:1px solid #ddd;
- padding:12px;
- display:flex;
- flex-direction:column;
- overflow-y:auto;
-}
-
-.sideBtn{
- width:100%;
- text-align:left;
- background:white;
- color:#202c45;
- border-radius:9px;
- margin-bottom:7px;
- padding:13px;
- font-size:15px;
- border:0;
-}
-
-.sideBtn:active{background:#e8efff}
-
-#searchBox{
- width:100%;
- padding:11px;
- border:1px solid #ddd;
- border-radius:9px;
- margin:8px 0;
-}
-
-#historyList{display:none}
-
-.historyItem{
- width:100%;
- text-align:left;
- background:white;
- color:#202c45;
- padding:11px;
- border-radius:8px;
- margin-bottom:5px;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
- border:0;
-}
-
-.historyItem.active{background:#e8efff}
-
-#sidebarBottom{
- margin-top:auto;
- border-top:1px solid #eee;
- padding-top:12px;
-}
-
-/* CHAT */
-#main{
- flex:1;
- min-width:0;
- display:flex;
- flex-direction:column;
-}
-
-#mode{
- margin:12px 15px;
- padding:12px;
- border-radius:8px;
- border:1px solid #ccc;
- background:white;
-}
-
-#chat{
- flex:1;
- padding:15px;
- overflow-y:auto;
-}
-
-.message{
- background:white;
- padding:12px;
- border-radius:12px;
- margin:10px 0;
- max-width:85%;
- white-space:pre-wrap;
- line-height:1.5;
- overflow-wrap:anywhere;
- user-select:text;
-}
-
-.user{
- background:#d7f8df;
- margin-left:auto;
-}
-
-#speakToggle{
- align-self:flex-start;
- margin:5px 15px;
- padding:9px 12px;
- background:#202c45;
- color:white;
- border:0;
- border-radius:20px;
-}
-
-#bottom{
- display:flex;
- padding:10px;
- gap:7px;
- background:white;
- border-top:1px solid #eee;
-}
-
-#message{
- flex:1;
- min-width:0;
- padding:13px;
- border:1px solid #ccc;
- border-radius:20px;
- font-size:15px;
-}
-
-#bottom button{
- background:#245be8;
- color:white;
- border:0;
- border-radius:20px;
- padding:12px 15px;
-}
-
-#mic{background:#202c45!important}
-
-/* MESSAGE MENU */
-#messageMenu{
- display:none;
- position:fixed;
- z-index:40;
- background:white;
- box-shadow:0 4px 20px #0003;
- border-radius:12px;
- padding:7px;
- width:190px;
-}
-
-#messageMenu button{
- display:block;
- width:100%;
- text-align:left;
- background:white;
- color:#202c45;
- border:0;
- border-radius:7px;
- padding:12px;
-}
-
-#overlay{
- display:none;
- position:fixed;
- inset:0;
- z-index:10;
-}
-
-/* MOBILE */
-@media(max-width:650px){
- #sidebar{
-  position:fixed;
-  z-index:5;
-  top:60px;
-  bottom:0;
-  left:0;
-  width:280px;
-  box-shadow:5px 0 20px #0002;
-  transform:translateX(-110%);
-  transition:transform .2s;
- }
- #sidebar.open{transform:translateX(0)}
+#prompt{flex:1;resize:none;border:0;outline:0;font:16px Arial;max-height:130px;padding:10px;background:transparent}
+.sendBtn{background:#171717;color:#fff;border-radius:50%;width:40px;height:40px;font-size:19px}
+.smallNote{text-align:center;font-size:11px;color:#888;margin-top:8px}
+.panel{display:none;padding:25px;overflow:auto}
+.panel h2{margin-top:0}
+.modeGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:650px}
+.modeCard{background:white;border:1px solid #ddd;padding:17px;border-radius:13px;text-align:left}
+.modeCard b{display:block;margin-bottom:7px}
+@media(max-width:700px){
+ .sidebar{transform:translateX(-100%);width:280px;box-shadow:0 0 0 100vmax #00000035}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .composerWrap{left:0}
+ .modeGrid{grid-template-columns:1fr}
+ .logoBox{width:165px;height:165px}
 }
 </style>
 </head>
-
-<body>
-
-<!-- WELCOME ENTRY -->
-<section id="welcome">
-
- <div class="brandLogo">
-
-  <svg viewBox="0 0 512 512"
-       xmlns="http://www.w3.org/2000/svg">
-
+<body><section id="welcome">
+ <div class="logoBox">
+  <svg viewBox="0 0 160 160" aria-label="Mixo M logo">
    <defs>
-
-    <linearGradient id="mGradient" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#ffffff"/>
-     <stop offset="55%" stop-color="#ffffff"/>
-     <stop offset="100%" stop-color="#b9caff"/>
+    <linearGradient id="mgrad" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0" stop-color="#ffffff"/>
+     <stop offset=".48" stop-color="#d8f6ff"/>
+     <stop offset="1" stop-color="#ffffff"/>
     </linearGradient>
-
-    <linearGradient id="blueGradient" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#00eaff"/>
-     <stop offset="100%" stop-color="#0070ff"/>
-    </linearGradient>
-
-    <linearGradient id="purpleGradient" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#df65ff"/>
-     <stop offset="100%" stop-color="#8500ff"/>
-    </linearGradient>
-
    </defs>
-
-   <!-- LEFT BLUE PANEL -->
-   <path class="leftColor"
-    d="M75 310
-    C100 230 130 210 175 270
-    L155 365
-    C145 400 110 405 85 390
-    C65 380 65 345 75 310Z"/>
-
-   <!-- RIGHT PURPLE PANEL -->
-   <path class="rightColor"
-    d="M437 310
-    C412 230 382 210 337 270
-    L357 365
-    C367 400 402 405 427 390
-    C447 380 447 345 437 310Z"/>
-
-   <!-- DRAWING M -->
-   <path class="drawM"
-    d="M105 335
-    C135 210 180 185 230 245
-    L256 280
-    L282 245
-    C332 185 377 210 407 335"/>
-
-   <!-- STAR -->
-   <path class="star"
-    d="M420 65
-    C430 105 440 115 480 125
-    C440 135 430 145 420 185
-    C410 145 400 135 360 125
-    C400 115 410 105 420 65Z"/>
-
+   <path class="mRibbon" d="M25 119 L25 43 L80 101 L135 43 L135 119"/>
+   <path class="mHighlight" d="M25 119 L25 43 L80 101 L135 43 L135 119"/>
+   <path class="sparkle" d="M127 12 Q132 27 147 31 Q132 35 127 50 Q122 35 107 31 Q122 27 127 12Z" fill="white"/>
   </svg>
-
-  <div class="logoShine"></div>
  </div>
+ <h1>Welcome to Mixo</h1>
+ <button id="getStarted" onclick="openApp()">Get Started</button>
+</section><section id="app">
+ <aside class="sidebar" id="sidebar">
+  <div class="sideTop">
+   <strong>ChatGPT</strong>
+   <button onclick="toggleSidebar()" class="menuBtn">✕</button>
+  </div><button class="sideItem" onclick="showPanel('Images')">▧ <span>Images</span></button>
+<button class="sideItem" onclick="showPanel('Library')">▤ <span>Library</span></button>
+<button class="sideItem" onclick="showPanel('Projects')">▱ <span>Projects</span></button>
+<button class="sideItem" onclick="showPanel('Scheduled')">◷ <span>Scheduled</span></button>
+<button class="sideItem" onclick="showPanel('Plugins')">◎ <span>Plugins</span></button>
 
- <div class="entryText">
-  <h1>Welcome to Mixo AI</h1>
-  <p>Your personal AI assistant</p>
-  <p>Ask anything. Learn anything. Create anything.</p>
- </div>
-
- <button id="getStarted" onclick="openApp()">Get Started →</button>
-
-</section>
-
-<!-- APP -->
-<div id="app">
-
-<header class="topbar">
-
- <button id="menuBtn" onclick="toggleSidebar()">☰</button>
-
- <button class="logoBtn" id="topLogo" onclick="toggleAssistantMenu()">
-  <svg viewBox="0 0 512 512">
-   <path d="M105 335 C135 210 180 185 230 245 L256 280 L282 245 C332 185 377 210 407 335"
-    fill="none" stroke="white" stroke-width="65"
-    stroke-linecap="round" stroke-linejoin="round"/>
-   <path d="M420 65 C430 105 440 115 480 125 C440 135 430 145 420 185 C410 145 400 135 360 125 C400 115 410 105 420 65Z"
-    fill="white"/>
-  </svg>
- </button>
-
- Mixo AI
-
- <div id="assistantMenu">
-  <button onclick="selectMode('normal')">🤖 Assistant</button>
-  <button onclick="selectMode('business')">💼 Business Assistant</button>
-  <button onclick="selectMode('coding')">💻 Coding Assistant</button>
-  <button onclick="selectMode('trading')">📈 Trading Assistant</button>
-  <button onclick="selectMode('study')">📚 Study Assistant</button>
-  <button onclick="selectMode('speaking')">🗣️ Speaking English</button>
- </div>
-
-</header>
-
-<div class="layout">
-
-<aside id="sidebar">
-
- <button class="sideBtn" onclick="newChat()">＋ New Chat</button>
- <button class="sideBtn" onclick="toggleHistory()">🕘 History</button>
- <button class="sideBtn" onclick="focusSearch()">🔍 Search Chats</button>
-
- <input id="searchBox" placeholder="Search chats..." oninput="showHistory()">
-
- <div id="historyList"></div>
-
- <div id="sidebarBottom">
-
-  <button class="sideBtn" onclick="selectMode('normal')">🤖 Assistant</button>
-  <button class="sideBtn" onclick="selectMode('business')">💼 Business Assistant</button>
-  <button class="sideBtn" onclick="selectMode('coding')">💻 Coding Assistant</button>
-  <button class="sideBtn" onclick="selectMode('trading')">📈 Trading Assistant</button>
-  <button class="sideBtn" onclick="selectMode('study')">📚 Study Assistant</button>
-  <button class="sideBtn" onclick="selectMode('speaking')">🗣️ Speaking English</button>
-
-  <button class="sideBtn" onclick="showImages()">🖼️ Images</button>
-  <button class="sideBtn" onclick="showSettings()">⚙️ Settings</button>
-  <button class="sideBtn" onclick="showHelp()">❓ Help</button>
-
- </div>
-</aside>
-
-<main id="main">
-
- <select id="mode" onchange="changeMode()">
-  <option value="normal">🤖 Assistant</option>
-  <option value="business">💼 Business Assistant</option>
-  <option value="coding">💻 Coding Assistant</option>
-  <option value="trading">📈 Trading Assistant</option>
-  <option value="study">📚 Study Assistant</option>
-  <option value="speaking">🗣️ Speaking English</option>
- </select>
-
- <div id="chat"></div>
-
- <button id="speakToggle" onclick="toggleSpeech()">🔊 Voice Reply: ON</button>
-
- <div id="bottom">
-  <button id="mic" onclick="startListening()">🎤</button>
-  <input id="message" placeholder="Ask Mixo anything...">
-  <button onclick="sendMessage()">Send</button>
- </div>
-
-</main>
-</div>
-</div>
-
-<div id="overlay" onclick="closeMessageMenu()"></div>
-
-<div id="messageMenu">
- <button onclick="copyMessage()">📋 Copy</button>
- <button onclick="editMessage()">✏️ Edit Message</button>
- <button onclick="selectText()">🔤 Select Text</button>
- <button onclick="shareMessage()">📤 Share Message</button>
-</div>
-
-<script>
-
-let conversations=[];
+  <div class="sideTitle">Recents</div>
+  <div class="recents" id="historyList"></div>  <div class="sideBottom">
+   <button class="sideItem" onclick="newChat()">＋ <span>New Chat</span></button>
+   <button class="sideItem" onclick="showPanel('Assistant विकल्प')">✦ <span>Assistant विकल्प</span></button>
+   <button class="sideItem" onclick="showPanel('Settings')">⚙ <span>Settings</span></button>
+   <button class="sideItem" onclick="showPanel('Help')">? <span>Help</span></button>
+   <div class="profile"><div class="avatar">PS</div><b>Profile</b></div>
+  </div>
+ </aside> <main class="main">
+  <header class="topbar">
+   <button class="menuBtn" onclick="toggleSidebar()">☰</button>
+   <span class="brand">Mixo</span>
+   <span class="modeLabel" id="modeLabel">Normal Assistant</span>
+  </header>  <div id="chatView" style="display:flex;flex-direction:column;flex:1;min-height:0">
+   <div id="messages">
+    <div class="welcomeChat"><h2>What can I help with?</h2><p>Welcome to Mixo AI</p></div>
+   </div>
+   <div class="composerWrap">
+    <div class="composer">
+     <textarea id="prompt" rows="1" placeholder="Message Mixo..."></textarea>
+     <button class="sendBtn" onclick="sendMessage()">↑</button>
+    </div>
+    <div class="smallNote">Mixo AI can make mistakes. Check important information.</div>
+   </div>
+  </div>  <div class="panel" id="panel">
+   <h2 id="panelTitle"></h2>
+   <div id="panelContent"></div>
+  </div>
+ </main>
+</section><script>
+const API_URL="https://mixo-10.onrender.com/chat";
+const modes=[
+ ["Normal Assistant","normal","💬"],
+ ["Business Assistant","business","💼"],
+ ["Coding Assistant","coding","💻"],
+ ["Trading Assistant","trading","📈"],
+ ["Study Assistant","study","📚"],
+ ["Speaking English","speaking","🗣️"]
+];
+let currentMode="normal";
+let chats=JSON.parse(localStorage.getItem("mixo_chats")||"[]");
 let currentChatId=null;
-let voiceReply=true;
-let selectedMessageIndex=null;
-let selectedMessageElement=null;
-let longPressTimer=null;
+let busy=false;
 
-function loadHistory(){
- try{
-  conversations=JSON.parse(localStorage.getItem("mixoHistory")||"[]");
- }catch(e){conversations=[]}
+function saveChats(){
+ localStorage.setItem("mixo_chats",JSON.stringify(chats));
+ renderHistory();
 }
-
-function saveHistory(){
- localStorage.setItem("mixoHistory",JSON.stringify(conversations));
-}
-
-function getCurrentChat(){
- return conversations.find(c=>c.id===currentChatId);
-}
-
-function createId(){
- return Date.now().toString()+Math.random().toString(36).slice(2);
-}
-
 function openApp(){
  document.getElementById("welcome").style.display="none";
  document.getElementById("app").style.display="block";
- loadHistory();
-
- if(conversations.length){
-  openChat(conversations[0].id);
- }else{
-  newChat();
- }
+ if(!chats.length)newChat();
+ else loadChat(chats[0].id);
 }
-
-function newChat(){
- const chat={
-  id:createId(),
-  title:"New Chat",
-  mode:"normal",
-  messages:[]
- };
-
- conversations.unshift(chat);
- currentChatId=chat.id;
- document.getElementById("mode").value="normal";
- renderMessages();
- saveHistory();
- showHistory();
- closeSidebar();
-}
-
-function openChat(id){
- const found=conversations.find(c=>c.id===id);
- if(!found)return;
-
- currentChatId=id;
- document.getElementById("mode").value=found.mode||"normal";
- renderMessages();
- showHistory();
- closeSidebar();
-}
-
-function renderMessages(){
- const box=document.getElementById("chat");
- box.innerHTML="";
- const current=getCurrentChat();
- if(!current)return;
-
- if(current.messages.length===0){
-  addMessageToScreen("Welcome to Mixo AI! How can I help you?",false,-1);
- }else{
-  current.messages.forEach((msg,index)=>{
-   addMessageToScreen(msg.text,msg.user,index);
-  });
- }
-}
-
-function addMessageToScreen(text,isUser,index){
- const div=document.createElement("div");
- div.className="message"+(isUser?" user":"");
- div.textContent=text;
-
- if(isUser && index>=0){
-  div.addEventListener("touchstart",()=>{
-   longPressTimer=setTimeout(()=>openMessageMenu(index,div),600);
-  });
-
-  div.addEventListener("touchend",()=>clearTimeout(longPressTimer));
-  div.addEventListener("touchmove",()=>clearTimeout(longPressTimer));
-
-  div.addEventListener("contextmenu",event=>{
-   event.preventDefault();
-   openMessageMenu(index,div);
-  });
- }
-
- document.getElementById("chat").appendChild(div);
-}
-
-function toggleAssistantMenu(){
- const menu=document.getElementById("assistantMenu");
- menu.style.display=menu.style.display==="block"?"none":"block";
-}
-
-function selectMode(value){
- document.getElementById("mode").value=value;
- document.getElementById("assistantMenu").style.display="none";
-
- const current=getCurrentChat();
- if(current){
-  current.mode=value;
-  saveHistory();
- }
-
- closeSidebar();
-}
-
-function changeMode(){
- const current=getCurrentChat();
- if(current){
-  current.mode=document.getElementById("mode").value;
-  saveHistory();
- }
-}
-
-function toggleHistory(){
- const list=document.getElementById("historyList");
- list.style.display=list.style.display==="block"?"none":"block";
- showHistory();
-}
-
-function showHistory(){
- const list=document.getElementById("historyList");
- const search=document.getElementById("searchBox").value.toLowerCase();
- list.innerHTML="";
-
- conversations
- .filter(c=>c.title.toLowerCase().includes(search))
- .forEach(c=>{
-  const btn=document.createElement("button");
-  btn.className="historyItem"+(c.id===currentChatId?" active":"");
-  btn.textContent="💬 "+c.title;
-  btn.onclick=()=>openChat(c.id);
-  list.appendChild(btn);
- });
-}
-
-function focusSearch(){
- document.getElementById("historyList").style.display="block";
- document.getElementById("searchBox").focus();
-}
-
 function toggleSidebar(){
  document.getElementById("sidebar").classList.toggle("open");
 }
-
-function closeSidebar(){
- document.getElementById("sidebar").classList.remove("open");
+function newChat(){
+ const c={id:Date.now(),title:"New chat",messages:[],mode:currentMode};
+ chats.unshift(c);currentChatId=c.id;saveChats();renderMessages();
+ showChatView();
 }
-
-function showImages(){
- alert("Mixo Images feature is coming soon!");
+function loadChat(id){
+ currentChatId=id;
+ const c=chats.find(x=>x.id===id);
+ if(!c)return;
+ currentMode=c.mode||"normal";
+ updateModeLabel();
+ renderMessages();showChatView();
 }
-
-function showSettings(){
- alert("Mixo Settings will be added soon!");
+function renderHistory(){
+ const box=document.getElementById("historyList");
+ box.innerHTML="";
+ chats.forEach(c=>{
+  const d=document.createElement("div");
+  d.className="chatHistoryItem";
+  d.textContent=c.title||"New chat";
+  d.onclick=()=>{loadChat(c.id);closeSidebarMobile()};
+  box.appendChild(d);
+ });
 }
-
-function showHelp(){
- alert("Welcome to Mixo AI Help!");
+function closeSidebarMobile(){
+ if(innerWidth<=700)document.getElementById("sidebar").classList.remove("open");
 }
-
-/* MESSAGE MENU */
-function openMessageMenu(index,element){
- selectedMessageIndex=index;
- selectedMessageElement=element;
-
- const menu=document.getElementById("messageMenu");
- document.getElementById("overlay").style.display="block";
- menu.style.display="block";
-
- const rect=element.getBoundingClientRect();
- menu.style.left=Math.max(10,Math.min(rect.left,window.innerWidth-200))+"px";
- menu.style.top=Math.max(10,Math.min(rect.top,window.innerHeight-210))+"px";
-}
-
-function closeMessageMenu(){
- document.getElementById("messageMenu").style.display="none";
- document.getElementById("overlay").style.display="none";
-}
-
-function copyMessage(){
- const current=getCurrentChat();
- if(!current)return;
-
- const text=current.messages[selectedMessageIndex].text;
-
- if(navigator.clipboard){
-  navigator.clipboard.writeText(text)
-  .then(()=>alert("Message copied!"))
-  .catch(()=>alert("Please select and copy the message."));
- }
-
- closeMessageMenu();
-}
-
-function editMessage(){
- const current=getCurrentChat();
- if(!current)return;
-
- const msg=current.messages[selectedMessageIndex];
- document.getElementById("message").value=msg.text;
-
- current.messages=current.messages.slice(0,selectedMessageIndex);
- saveHistory();
- renderMessages();
-
- closeMessageMenu();
- document.getElementById("message").focus();
-}
-
-function selectText(){
- if(!selectedMessageElement)return;
-
- const selection=window.getSelection();
- const range=document.createRange();
-
- range.selectNodeContents(selectedMessageElement);
- selection.removeAllRanges();
- selection.addRange(range);
-
- closeMessageMenu();
-}
-
-async function shareMessage(){
- const current=getCurrentChat();
- if(!current)return;
-
- const text=current.messages[selectedMessageIndex].text;
- closeMessageMenu();
-
- if(navigator.share){
-  try{await navigator.share({text:text})}catch(e){}
- }else if(navigator.clipboard){
-  await navigator.clipboard.writeText(text);
-  alert("Copied!");
- }
-}
-
-/* VOICE */
-function toggleSpeech(){
- voiceReply=!voiceReply;
- document.getElementById("speakToggle").textContent=
- voiceReply?"🔊 Voice Reply: ON":"🔇 Voice Reply: OFF";
-
- if(!voiceReply && window.speechSynthesis){
-  window.speechSynthesis.cancel();
- }
-}
-
-function speak(text){
- if(!voiceReply || !window.speechSynthesis)return;
-
- window.speechSynthesis.cancel();
-
- const speech=new SpeechSynthesisUtterance(text);
- speech.lang="en-IN";
- speech.rate=0.9;
-
- window.speechSynthesis.speak(speech);
-}
-
-function startListening(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-
- if(!SpeechRecognition){
-  alert("Voice input is not supported. Try Chrome.");
+function renderMessages(){
+ const box=document.getElementById("messages");
+ box.innerHTML="";
+ const c=chats.find(x=>x.id===currentChatId);
+ if(!c||!c.messages.length){
+  box.innerHTML='<div class="welcomeChat"><h2>What can I help with?</h2><p>Welcome to Mixo AI</p></div>';
   return;
  }
-
- const recognition=new SpeechRecognition();
- recognition.lang="en-IN";
- recognition.interimResults=false;
-
- recognition.onstart=()=>{
-  document.getElementById("mic").textContent="🔴";
- };
-
- recognition.onresult=event=>{
-  document.getElementById("message").value=
-  event.results[0][0].transcript;
- };
-
- recognition.onerror=()=>{
-  alert("Microphone error. Please check permission.");
- };
-
- recognition.onend=()=>{
-  document.getElementById("mic").textContent="🎤";
- };
-
- recognition.start();
-}
-
-/* AI LOGO ANIMATION */
-function setLogoLoading(loading){
- document.getElementById("topLogo").classList.toggle("rotating",loading);
-}
-
-/* SEND MESSAGE */
-async function sendMessage(){
-
- const input=document.getElementById("message");
- const message=input.value.trim();
-
- if(!message)return;
-
- if(!currentChatId)newChat();
-
- const current=getCurrentChat();
- if(!current)return;
-
- current.mode=document.getElementById("mode").value;
-
- current.messages.push({
-  text:message,
-  user:true
+ c.messages.forEach(m=>{
+  const row=document.createElement("div");
+  row.className="message "+(m.role==="user"?"user":"bot");
+  const bubble=document.createElement("div");
+  bubble.className="bubble";bubble.textContent=m.text;
+  row.appendChild(bubble);box.appendChild(row);
  });
-
- if(current.title==="New Chat"){
-  current.title=message.slice(0,35);
- }
-
- input.value="";
-
- saveHistory();
- renderMessages();
- showHistory();
-
- const loading=document.createElement("div");
- loading.className="message";
- loading.textContent="Mixo is thinking...";
-
- document.getElementById("chat").appendChild(loading);
- document.getElementById("chat").scrollTop=
- document.getElementById("chat").scrollHeight;
-
- setLogoLoading(true);
-
- try{
-
-  const response=await fetch(
-   "https://mixo-10.onrender.com/chat",
-   {
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({
-     message:message,
-     mode:current.mode
-    })
-   }
-  );
-
-  const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error||"Server error");
-  }
-
-  const reply=data.reply||"No response received.";
-
-  loading.textContent=reply;
-
-  current.messages.push({
-   text:reply,
-   user:false
-  });
-
-  saveHistory();
-  speak(reply);
-
- }catch(error){
-
-  loading.textContent="Mixo AI is temporarily unavailable. Please try again.";
-  console.error(error);
-
- }finally{
-  setLogoLoading(false);
- }
-
- document.getElementById("chat").scrollTop=
- document.getElementById("chat").scrollHeight;
+ box.scrollTop=box.scrollHeight;
 }
-
-document.getElementById("message").addEventListener("keydown",event=>{
- if(event.key==="Enter"){
-  send message ();}
-   };
-</script>
-</body>
+function showChatView(){
+ document.getElementById("chatView").style.display="flex";
+ document.getElementById("panel").style.display="none";
+ closeSidebarMobile();
+}
+function updateModeLabel(){
+ const m=modes.find(x=>x[1]===currentMode);
+ document.getElementById("modeLabel").textContent=m?m[0]:"Normal Assistant";
+}
+function showPanel(name){
+ document.getElementById("chatView").style.display="none";
+ document.getElementById("panel").style.display="block";
+ document.getElementById("panelTitle").textContent=name;
+ const content=document.getElementById("panelContent");
+ content.innerHTML="";
+ if(name==="Assistant विकल्प"){
+  const grid=document.createElement("div");grid.className="modeGrid";
+  modes.forEach(m=>{
+   const b=document.createElement("button");b.className="modeCard";
+   const title=document.createElement("b");title.textContent=m[2]+" "+m[0];
+   const desc=document.createElement("span");desc.textContent="इस Assistant को चुनें";
+   b.append(title,desc);
+   b.onclick=()=>{currentMode=m[1];updateModeLabel();showChatView();newChat()};
+   grid.appendChild(b);
+  });
+  content.appendChild(grid);
+ }else{
+  const p=document.createElement("p");
+  p.textContent=name==="Images"?"Image feature is coming soon.":name+" section";
+  content.appendChild(p);
+ }
+ closeSidebarMobile();
+}
+async function sendMessage(){
+ if(busy)return;
+ const input=document.getElementById("prompt");
+ const message=input.value.trim();
+ if(!message)return;
+ if(!currentChatId)newChat();
+ const c=chats.find(x=>x.id===currentChatId);
+ c.messages.push({role:"user",text:message});
+ if(c.messages.length===1)c.title=message.slice(0,32);
+ c.mode=currentMode;
+ input.value="";saveChats();renderMessages();
+ busy=true;
+ const send=document.querySelector(".sendBtn");send.textContent="…";
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:message,mode:currentMode})
+  });
+  if(!response.ok)throw new Error("Server error: "+response.status);
+  const data=await response.json();
+  const reply=data.reply||data.response||data.message||"Mixo से जवाब नहीं मिला।";
+  c.messages.push({role:"assistant",text:reply});
+ }catch(err){
+  c.messages.push({role:"assistant",text:"अभी Mixo server से connection नहीं हो पाया। थोड़ी देर बाद फिर कोशिश करें।"});
+ }finally{
+  busy=false;send.textContent="↑";saveChats();renderMessages();
+ }
+}
+document.getElementById("prompt").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMessage()}
+});
+renderHistory();
+</script></body>
 </html>
-  
