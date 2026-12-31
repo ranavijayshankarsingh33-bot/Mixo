@@ -17,54 +17,30 @@ body{
 
 button{cursor:pointer}
 
-/* 3D MIXO LOGO */
+/* ENTRY LOGO */
 .brandLogo,.logoBtn{
- background:linear-gradient(135deg,#05c7ff 0%,#0750ff 48%,#8c00ff 100%);
+ background:linear-gradient(135deg,#05c7ff,#073bff 55%,#a000ff);
  display:flex;
  align-items:center;
  justify-content:center;
  flex-shrink:0;
  position:relative;
  overflow:hidden;
- transform-style:preserve-3d;
 }
 
 .brandLogo{
- width:170px;
- height:170px;
+ width:175px;
+ height:175px;
  border-radius:30%;
- box-shadow:
-  0 15px 30px #003cff55,
-  inset 0 4px 10px #ffffff80,
-  inset 0 -9px 18px #2100a080;
- animation:logoFloat 3s ease-in-out infinite,
-           logoGlow 2.5s ease-in-out infinite alternate;
+ box-shadow:0 12px 30px #003cff66,
+ inset 0 4px 10px #ffffff80;
+ animation:logoFloat 3s ease-in-out infinite;
 }
 
 .brandLogo svg{
  width:100%;
  height:100%;
  overflow:visible;
- filter:drop-shadow(0 7px 5px #0005);
- animation:logoTilt 5s ease-in-out infinite;
-}
-
-.brandLogo::after{
- content:"";
- position:absolute;
- top:-100%;
- left:-80%;
- width:45%;
- height:300%;
- background:linear-gradient(
-  90deg,
-  transparent,
-  #ffffff55,
-  transparent
- );
- transform:rotate(35deg);
- animation:logoShine 4s ease-in-out infinite;
- pointer-events:none;
 }
 
 .logoBtn{
@@ -73,47 +49,108 @@ button{cursor:pointer}
  border:0;
  padding:4px;
  border-radius:12px;
- box-shadow:0 4px 12px #003cff55;
 }
 
 .logoBtn svg{
  width:100%;
  height:100%;
- filter:drop-shadow(0 3px 3px #0005);
+}
+
+/* M DRAW ANIMATION */
+.drawM{
+ fill:none;
+ stroke:url(#mGradient);
+ stroke-width:65;
+ stroke-linecap:round;
+ stroke-linejoin:round;
+ stroke-dasharray:1100;
+ stroke-dashoffset:1100;
+ animation:drawLetter 3s ease forwards;
+ filter:drop-shadow(0 5px 5px #0005);
+}
+
+@keyframes drawLetter{
+ to{stroke-dashoffset:0}
+}
+
+/* COLOURED SIDES */
+.leftColor{
+ fill:url(#blueGradient);
+ opacity:0;
+ animation:sideAppear .7s ease 2.5s forwards;
+}
+
+.rightColor{
+ fill:url(#purpleGradient);
+ opacity:0;
+ animation:sideAppear .7s ease 2.5s forwards;
+}
+
+@keyframes sideAppear{
+ to{opacity:1}
+}
+
+/* STAR */
+.star{
+ fill:white;
+ opacity:0;
+ transform-origin:center;
+ animation:starAppear .7s ease 3s forwards;
+}
+
+@keyframes starAppear{
+ 0%{opacity:0;transform:scale(0)}
+ 70%{opacity:1;transform:scale(1.25)}
+ 100%{opacity:1;transform:scale(1)}
+}
+
+/* LOGO SHINE */
+.logoShine{
+ position:absolute;
+ top:-100%;
+ left:-80%;
+ width:45%;
+ height:300%;
+ background:linear-gradient(
+  90deg,transparent,#ffffff80,transparent
+ );
+ transform:rotate(35deg);
+ animation:shine 1.5s ease 3.5s forwards;
+ pointer-events:none;
+}
+
+@keyframes shine{
+ to{left:150%}
 }
 
 @keyframes logoFloat{
- 0%,100%{
-  transform:translateY(0) rotateX(0deg);
- }
- 50%{
-  transform:translateY(-9px) rotateX(7deg);
- }
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-7px)}
 }
 
-@keyframes logoTilt{
- 0%,100%{transform:rotateY(-5deg)}
- 50%{transform:rotateY(5deg)}
+/* ENTRY TEXT */
+.entryText{
+ opacity:0;
+ animation:entryShow .8s ease 3.8s forwards;
 }
 
-@keyframes logoGlow{
- from{
-  box-shadow:0 10px 22px #0055ff70,
-  inset 0 3px 8px #ffffff70;
- }
- to{
-  box-shadow:0 15px 38px #a000ffb0,
-  inset 0 3px 15px #ffffffa0;
- }
+@keyframes entryShow{
+ to{opacity:1}
 }
 
-@keyframes logoShine{
- 0%,35%{left:-80%}
- 75%,100%{left:150%}
-}
-
-.rotating{
- animation:rotateLogo 1.5s linear infinite!important;
+#getStarted{
+ opacity:0;
+ pointer-events:none;
+ background:#245be8;
+ color:white;
+ border:0;
+ padding:15px 35px;
+ border-radius:25px;
+ font-size:17px;
+ margin-top:25px;
+ box-shadow:0 5px 18px #245be866;
+ animation:entryShow .8s ease 5s forwards;
+ animation-fill-mode:forwards;
 }
 
 @keyframes rotateLogo{
@@ -121,7 +158,11 @@ button{cursor:pointer}
  to{transform:rotate(360deg)}
 }
 
-/* Welcome */
+.rotating{
+ animation:rotateLogo 1.5s linear infinite!important;
+}
+
+/* WELCOME */
 #welcome{
  min-height:100vh;
  display:flex;
@@ -132,18 +173,7 @@ button{cursor:pointer}
  padding:25px;
 }
 
-#getStarted{
- background:#245be8;
- color:white;
- border:0;
- padding:15px 35px;
- border-radius:25px;
- font-size:17px;
- margin-top:25px;
- box-shadow:0 5px 15px #245be855;
-}
-
-/* App */
+/* APP */
 #app{display:none;height:100vh}
 
 .topbar{
@@ -168,7 +198,7 @@ button{cursor:pointer}
  border:0;
 }
 
-/* Assistant popup */
+/* ASSISTANT POPUP */
 #assistantMenu{
  display:none;
  position:absolute;
@@ -203,7 +233,7 @@ button{cursor:pointer}
  height:calc(100vh - 60px);
 }
 
-/* Sidebar - UNCHANGED */
+/* SIDEBAR - SAME OPTIONS */
 #sidebar{
  width:280px;
  background:white;
@@ -260,7 +290,7 @@ button{cursor:pointer}
  padding-top:12px;
 }
 
-/* Chat */
+/* CHAT */
 #main{
  flex:1;
  min-width:0;
@@ -336,7 +366,7 @@ button{cursor:pointer}
 
 #mic{background:#202c45!important}
 
-/* Message Menu */
+/* MESSAGE MENU */
 #messageMenu{
  display:none;
  position:fixed;
@@ -366,7 +396,7 @@ button{cursor:pointer}
  z-index:10;
 }
 
-/* Mobile */
+/* MOBILE */
 @media(max-width:650px){
  #sidebar{
   position:fixed;
@@ -386,126 +416,77 @@ button{cursor:pointer}
 
 <body>
 
-<!-- WELCOME / ENTRY -->
+<!-- WELCOME ENTRY -->
 <section id="welcome">
 
  <div class="brandLogo">
+
   <svg viewBox="0 0 512 512"
        xmlns="http://www.w3.org/2000/svg">
 
    <defs>
-    <linearGradient id="whiteM" x1="0" y1="0" x2="1" y2="1">
+
+    <linearGradient id="mGradient" x1="0" y1="0" x2="1" y2="1">
      <stop offset="0%" stop-color="#ffffff"/>
      <stop offset="55%" stop-color="#ffffff"/>
-     <stop offset="100%" stop-color="#b5caff"/>
+     <stop offset="100%" stop-color="#b9caff"/>
     </linearGradient>
 
-    <linearGradient id="blueM" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="blueGradient" x1="0" y1="0" x2="1" y2="1">
      <stop offset="0%" stop-color="#00eaff"/>
      <stop offset="100%" stop-color="#0070ff"/>
     </linearGradient>
 
-    <linearGradient id="purpleM" x1="0" y1="0" x2="1" y2="1">
-     <stop offset="0%" stop-color="#e36aff"/>
-     <stop offset="100%" stop-color="#7900ff"/>
+    <linearGradient id="purpleGradient" x1="0" y1="0" x2="1" y2="1">
+     <stop offset="0%" stop-color="#df65ff"/>
+     <stop offset="100%" stop-color="#8500ff"/>
     </linearGradient>
 
-    <filter id="mShadow">
-     <feGaussianBlur stdDeviation="7"/>
-    </filter>
    </defs>
 
-   <!-- M Shadow -->
-   <path
-    d="M65 280
-    C105 155 165 145 220 205
-    L256 245
-    L292 205
-    C347 145 407 155 447 280
-    L400 300
-    C375 220 350 205 320 240
-    L280 290
-    C265 308 247 308 232 290
-    L192 240
-    C162 205 137 220 112 300 Z"
-    fill="#000080"
-    opacity=".5"
-    filter="url(#mShadow)"
-    transform="translate(0 12)"
-   />
+   <!-- LEFT BLUE PANEL -->
+   <path class="leftColor"
+    d="M75 310
+    C100 230 130 210 175 270
+    L155 365
+    C145 400 110 405 85 390
+    C65 380 65 345 75 310Z"/>
 
-   <!-- Left Blue 3D Side -->
-   <path
-    d="M65 280
-    C95 190 145 155 205 215
-    L250 260
-    L210 315
-    L170 270
-    C145 245 125 255 110 320
-    L85 390
-    C75 415 48 410 55 380 Z"
-    fill="url(#blueM)"
-   />
+   <!-- RIGHT PURPLE PANEL -->
+   <path class="rightColor"
+    d="M437 310
+    C412 230 382 210 337 270
+    L357 365
+    C367 400 402 405 427 390
+    C447 380 447 345 437 310Z"/>
 
-   <!-- Right Purple 3D Side -->
-   <path
-    d="M447 280
-    C417 190 367 155 307 215
-    L262 260
-    L302 315
-    L342 270
-    C367 245 387 255 402 320
-    L427 390
-    C437 415 464 410 457 380 Z"
-    fill="url(#purpleM)"
-   />
+   <!-- DRAWING M -->
+   <path class="drawM"
+    d="M105 335
+    C135 210 180 185 230 245
+    L256 280
+    L282 245
+    C332 185 377 210 407 335"/>
 
-   <!-- Main White M -->
-   <path
-    d="M65 280
-    C105 155 165 145 220 205
-    L256 245
-    L292 205
-    C347 145 407 155 447 280
-    L400 300
-    C375 220 350 205 320 240
-    L280 290
-    C265 308 247 308 232 290
-    L192 240
-    C162 205 137 220 112 300 Z"
-    fill="url(#whiteM)"
-    stroke="#ffffff"
-    stroke-width="4"
-   />
-
-   <!-- M Gloss -->
-   <path
-    d="M150 190 Q190 165 220 205
-    L256 245 L292 205
-    Q322 165 362 190"
-    fill="none"
-    stroke="#ffffff"
-    stroke-width="9"
-    stroke-linecap="round"
-    opacity=".65"
-   />
-
-   <!-- Star -->
-   <path
+   <!-- STAR -->
+   <path class="star"
     d="M420 65
     C430 105 440 115 480 125
     C440 135 430 145 420 185
     C410 145 400 135 360 125
-    C400 115 410 105 420 65Z"
-    fill="white"
-   />
+    C400 115 410 105 420 65Z"/>
 
   </svg>
+
+  <div class="logoShine"></div>
  </div>
 
- <h1>Welcome to Mixo AI</h1>
- <p>Your personal AI assistant</p>
- <p>Ask anything. Learn anything. Create anything.</p>
+ <div class="entryText">
+  <h1>Welcome to Mixo AI</h1>
+  <p>Your personal AI assistant</p>
+  <p>Ask anything. Learn anything. Create anything.</p>
+ </div>
+
  <button id="getStarted" onclick="openApp()">Get Started →</button>
 
 </section>
@@ -518,11 +499,12 @@ button{cursor:pointer}
  <button id="menuBtn" onclick="toggleSidebar()">☰</button>
 
  <button class="logoBtn" id="topLogo" onclick="toggleAssistantMenu()">
-  <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
-   <path d="M65 280 C105 155 165 145 220 205 L256 245 L292 205 C347 145 407 155 447 280 L400 300 C375 220 350 205 320 240 L280 290 C265 308 247 308 232 290 L192 240 C162 205 137 220 112 300Z"
-    fill="white"/>
+  <svg viewBox="0 0 512 512">
+   <path d="M105 335 C135 210 180 185 230 245 L256 280 L282 245 C332 185 377 210 407 335"
+    fill="none" stroke="white" stroke-width="65"
+    stroke-linecap="round" stroke-linejoin="round"/>
    <path d="M420 65 C430 105 440 115 480 125 C440 135 430 145 420 185 C410 145 400 135 360 125 C400 115 410 105 420 65Z"
-    fill="#b9f4ff"/>
+    fill="white"/>
   </svg>
  </button>
 
@@ -547,9 +529,7 @@ button{cursor:pointer}
  <button class="sideBtn" onclick="toggleHistory()">🕘 History</button>
  <button class="sideBtn" onclick="focusSearch()">🔍 Search Chats</button>
 
- <input id="searchBox"
-        placeholder="Search chats..."
-        oninput="showHistory()">
+ <input id="searchBox" placeholder="Search chats..." oninput="showHistory()">
 
  <div id="historyList"></div>
 
@@ -780,7 +760,7 @@ function showHelp(){
  alert("Welcome to Mixo AI Help!");
 }
 
-/* Message Menu */
+/* MESSAGE MENU */
 function openMessageMenu(index,element){
  selectedMessageIndex=index;
  selectedMessageElement=element;
@@ -857,7 +837,7 @@ async function shareMessage(){
  }
 }
 
-/* Voice */
+/* VOICE */
 function toggleSpeech(){
  voiceReply=!voiceReply;
  document.getElementById("speakToggle").textContent=
@@ -912,12 +892,12 @@ function startListening(){
  recognition.start();
 }
 
-/* AI Logo Animation */
+/* AI LOGO ANIMATION */
 function setLogoLoading(loading){
  document.getElementById("topLogo").classList.toggle("rotating",loading);
 }
 
-/* Send Message */
+/* SEND MESSAGE */
 async function sendMessage(){
 
  const input=document.getElementById("message");
@@ -977,4 +957,36 @@ async function sendMessage(){
    throw new Error(data.error||"Server error");
   }
 
-  const reply=da
+  const reply=data.reply||"No response received.";
+
+  loading.textContent=reply;
+
+  current.messages.push({
+   text:reply,
+   user:false
+  });
+
+  saveHistory();
+  speak(reply);
+
+ }catch(error){
+
+  loading.textContent="Mixo AI is temporarily unavailable. Please try again.";
+  console.error(error);
+
+ }finally{
+  setLogoLoading(false);
+ }
+
+ document.getElementById("chat").scrollTop=
+ document.getElementById("chat").scrollHeight;
+}
+
+document.getElementById("message").addEventListener("keydown",event=>{
+ if(event.key==="Enter"){
+  send message ();}
+   };
+</script>
+</body>
+</html>
+  
