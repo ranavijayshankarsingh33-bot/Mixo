@@ -17,33 +17,132 @@ body{
 button{cursor:pointer;border:0;color:white}
 .hidden{display:none!important}
 
-/* ENTRY */
+/* ENTRY SCREEN & ANIMATIONS */
 #entry{
  height:100dvh;
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
- background:radial-gradient(circle at center,#25244c,#101116 65%);
+ background:radial-gradient(circle at center,#181c3a,#101116 70%);
+ overflow:hidden;
+ text-align:center;
+ padding:20px;
 }
-.bird{
- font-size:100px;
- animation:fly 2s infinite ease-in-out;
- filter:drop-shadow(0 0 25px #8b5cf6);
+
+.logo-wrapper {
+  width: 155px;
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* पक्षी नीचे से उड़कर अपनी जगह पर आएगा और फिर तैरता रहेगा */
+  animation: flyIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards, 
+             hoverFloat 2.5s ease-in-out 1.4s infinite;
 }
-@keyframes fly{
- 0%,100%{transform:translateY(0) rotate(-5deg)}
- 50%{transform:translateY(-18px) rotate(5deg)}
+
+.bird-svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 22px rgba(0, 195, 255, 0.75));
 }
-#entry h1{font-size:36px;margin:20px 0 8px}
-#entry p{color:#aaa;margin-bottom:28px}
-.start{
- padding:15px 48px;
- border-radius:30px;
- background:linear-gradient(90deg,#7657ff,#00b9d8);
- font-size:17px;
- font-weight:bold;
- box-shadow:0 0 25px #7657ff66;
+
+/* नीले पंखों के फड़फड़ाने और चमकने का एनिमेशन */
+.blue-wings {
+  transform-origin: 45% 65%;
+  animation: wingGlowAndFlap 1.6s ease-in-out infinite;
+}
+
+@keyframes flyIn {
+  0% {
+    opacity: 0;
+    transform: translate(-160px, 220px) scale(0.3) rotate(-25deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(8px, -14px) scale(1.05) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes hoverFloat {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+
+@keyframes wingGlowAndFlap {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px #00e5ff);
+    transform: scaleY(1) rotate(0deg);
+  }
+  50% {
+    filter: drop-shadow(0 0 26px #0099ff) brightness(1.3);
+    transform: scaleY(0.91) rotate(-5deg);
+  }
+}
+
+/* एक-एक शब्द (Word by Word) एनिमेशन */
+#entry h1 {
+  font-size: 36px;
+  margin: 18px 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 9px;
+}
+
+.word {
+  opacity: 0;
+  display: inline-block;
+  transform: translateY(20px);
+  animation: wordReveal 0.6s ease-out forwards;
+}
+.w1 { animation-delay: 1.2s; }
+.w2 { animation-delay: 1.45s; }
+.w3 { animation-delay: 1.7s; color: #38bdf8; text-shadow: 0 0 15px rgba(56, 189, 248, 0.6); }
+.w4 { animation-delay: 1.95s; color: #a995ff; }
+
+@keyframes wordReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#entry p {
+  color: #aaa;
+  margin-bottom: 30px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 2.2s forwards;
+}
+
+.start {
+  padding: 15px 48px;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#7657ff,#00b9d8);
+  font-size: 17px;
+  font-weight: bold;
+  box-shadow: 0 0 25px #00b9d866;
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out 2.5s forwards;
+  transition: transform 0.2s;
+}
+.start:active {
+  transform: scale(0.95);
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* APP */
@@ -100,8 +199,11 @@ button{cursor:pointer;border:0;color:white}
  flex:1;overflow-y:auto;padding:22px 16px 150px;
  width:100%;max-width:850px;margin:auto;
 }
-.welcome{text-align:center;margin-top:12vh}
-.welcome .bird{font-size:65px}
+.welcome{text-align:center;margin-top:10vh}
+.welcome .logo-small{
+ width:85px;height:85px;margin:0 auto;
+ animation:hoverFloat 2.5s ease-in-out infinite;
+}
 .welcome h2{font-size:27px;margin:15px}
 .welcome p{color:#999}
 .message{
@@ -174,8 +276,54 @@ button{cursor:pointer;border:0;color:white}
 
 <!-- ENTRY SCREEN -->
 <section id="entry">
- <div class="bird">🐦</div>
- <h1>Welcome to Mixo AI</h1>
+ <div class="logo-wrapper">
+   <svg class="bird-svg" viewBox="0 0 200 200" xmlns="http://w3.org">
+     <defs>
+       <linearGradient id="wingBlue1" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" stop-color="#00f2fe"/>
+         <stop offset="100%" stop-color="#0066ff"/>
+       </linearGradient>
+       <linearGradient id="wingBlue2" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" stop-color="#38bdf8"/>
+         <stop offset="100%" stop-color="#1d4ed8"/>
+       </linearGradient>
+       <linearGradient id="wingBlue3" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" stop-color="#00c6ff"/>
+         <stop offset="100%" stop-color="#0033cc"/>
+       </linearGradient>
+       <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+         <stop offset="0%" stop-color="#ffb703"/>
+         <stop offset="50%" stop-color="#fb5607"/>
+         <stop offset="100%" stop-color="#8338ec"/>
+       </linearGradient>
+     </defs>
+
+     <!-- नीले पंख (Glowing Blue Wings) -->
+     <g class="blue-wings">
+       <path d="M 95 115 Q 60 65 72 22 Q 98 62 108 108 Z" fill="url(#wingBlue1)"/>
+       <path d="M 92 122 Q 42 82 38 42 Q 78 72 102 115 Z" fill="url(#wingBlue2)"/>
+       <path d="M 88 130 Q 30 105 20 72 Q 68 90 96 122 Z" fill="url(#wingBlue1)"/>
+       <path d="M 85 138 Q 32 132 18 108 Q 62 115 92 132 Z" fill="url(#wingBlue3)"/>
+       <path d="M 85 145 Q 42 155 32 142 Q 65 138 90 140 Z" fill="url(#wingBlue2)"/>
+       <path d="M 88 148 L 55 178 L 105 152 Z" fill="url(#wingBlue3)"/>
+     </g>
+
+     <!-- पक्षी का शरीर और सिर -->
+     <path d="M 85 148 C 115 155, 135 130, 135 95 C 135 72, 152 65, 165 75 C 155 82, 150 98, 145 118 C 138 145, 110 162, 85 148 Z" fill="url(#bodyGrad)"/>
+     <!-- चोंच -->
+     <path d="M 163 73 L 188 80 L 160 83 Z" fill="#ff7b00"/>
+     <!-- आँख -->
+     <circle cx="152" cy="76" r="3.5" fill="#101116"/>
+     <circle cx="153" cy="75" r="1.2" fill="#ffffff"/>
+   </svg>
+ </div>
+
+ <h1>
+   <span class="word w1">Welcome</span>
+   <span class="word w2">to</span>
+   <span class="word w3">Mixo</span>
+   <span class="word w4">AI</span>
+ </h1>
  <p>Your personal AI assistant</p>
  <button class="start" onclick="openApp()">Get Started →</button>
 </section>
@@ -199,320 +347,4 @@ button{cursor:pointer;border:0;color:white}
   <button class="sidebtn" onclick="setMode('business')">▣ Business Assistant</button>
   <button class="sidebtn" onclick="setMode('coding')">⌘ Coding Assistant</button>
   <button class="sidebtn" onclick="setMode('trading')">↗ Trading Assistant</button>
-  <button class="sidebtn" onclick="setMode('study')">📚 Study Assistant</button>
-  <button class="sidebtn" onclick="setMode('english')">🌐 Speaking English</button>
-
-  <div class="section">MORE</div>
-  <button class="sidebtn" onclick="showNotice('Images')">▧ Images</button>
-  <button class="sidebtn" onclick="showNotice('Library')">▤ Library</button>
-  <button class="sidebtn" onclick="showNotice('Projects')">▣ Projects</button>
-  <button class="sidebtn" onclick="showNotice('Scheduled')">◷ Scheduled</button>
-  <button class="sidebtn" onclick="showNotice('Plugins')">⊞ Plugins</button>
-  <button class="sidebtn" onclick="showNotice('Settings')">⚙ Settings</button>
-  <button class="sidebtn" onclick="showNotice('Help')">? Help</button>
-
-  <div class="profile">
-   <div class="avatar">PS</div>
-   <div><b>Prabhat Singh</b><br><small style="color:#999">Mixo AI User</small></div>
-  </div>
- </aside>
-
- <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
-
- <main class="main">
-  <header class="topbar">
-   <button onclick="toggleSidebar()">☰</button>
-   <div class="brand">✦ Mixo AI</div>
-   <button class="newchat" onclick="newChat()">＋ New</button>
-  </header>
-
-  <div class="chatarea" id="chatarea">
-   <div class="welcome" id="welcome">
-    <div class="bird">🐦</div>
-    <h2 id="modeTitle">How can I help you today?</h2>
-    <p>Ask anything. Let's create something amazing.</p>
-   </div>
-  </div>
-
-  <div class="bottom">
-   <div class="composer">
-    <div class="pluswrap">
-     <button class="round" onclick="togglePlus()">＋</button>
-     <div class="plusmenu hidden" id="plusmenu">
-      <button onclick="chooseFile('image/*')">▧ Add Photos</button>
-      <button onclick="takePhoto()">📷 Take Photo</button>
-      <button onclick="showNotice('Create Image')">🎨 Create Image</button>
-      <button onclick="chooseFile('*/*')">📎 Upload Files</button>
-      <button onclick="showNotice('Search the Web')">⌕ Search the Web</button>
-     </div>
-    </div>
-
-    <textarea id="input" rows="1" placeholder="Message Mixo AI..."
-      oninput="resizeInput()"
-      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage()}"></textarea>
-
-    <button class="round mic" id="mic" onclick="voiceInput()">🎙</button>
-    <button class="round send" id="send" onclick="sendMessage()">➤</button>
-   </div>
-   <div class="disclaimer">Mixo AI can make mistakes. Check important information.</div>
-  </div>
- </main>
-</div>
-
-<input type="file" id="fileInput" hidden>
-
-<script>
-const API_URL="https://mixo-7.onrender.com/chat";
-
-let mode="normal";
-let messages=[];
-let history=JSON.parse(localStorage.getItem("mixoHistory")||"[]");
-let controller=null;
-let recognition=null;
-let recording=false;
-
-function openApp(){
- document.getElementById("entry").classList.add("hidden");
- document.getElementById("app").classList.remove("hidden");
- newChat();
-}
-
-function toggleSidebar(){
- document.getElementById("sidebar").classList.toggle("open");
- document.getElementById("overlay").classList.toggle("show");
-}
-
-function togglePlus(){
- document.getElementById("plusmenu").classList.toggle("hidden");
-}
-
-function chooseFile(type){
- const f=document.getElementById("fileInput");
- f.accept=type;f.click();
- togglePlus();
-}
-
-function takePhoto(){
- const f=document.getElementById("fileInput");
- f.accept="image/*";f.capture="environment";f.click();
- togglePlus();
-}
-
-function resizeInput(){
- const el=document.getElementById("input");
- el.style.height="auto";
- el.style.height=Math.min(el.scrollHeight,130)+"px";
-}
-
-function setMode(m){
- mode=m;
- const titles={
- normal:"How can I help you today?",
- business:"Business Assistant",
- coding:"Coding Assistant",
- trading:"Trading Assistant",
- study:"Study Assistant",
- english:"Speaking English Assistant"
- };
- document.getElementById("modeTitle").textContent=titles[m];
- newChat();
- document.getElementById("sidebar").classList.remove("open");
- document.getElementById("overlay").classList.remove("show");
-}
-
-function showChat(){
- document.getElementById("chatarea").innerHTML=`
- <div class="welcome" id="welcome">
- <div class="bird">🐦</div>
- <h2 id="modeTitle">How can I help you today?</h2>
- <p>Ask anything. Let's create something amazing.</p>
- </div>`;
-}
-
-function newChat(){
- if(controller)controller.abort();
- controller=null;
- messages=[];
- showChat();
- document.getElementById("input").value="";
- resizeInput();
- document.getElementById("send").textContent="➤";
- document.getElementById("send").onclick=sendMessage;
- document.getElementById("sidebar").classList.remove("open");
- document.getElementById("overlay").classList.remove("show");
-}
-
-function addMessage(text,type){
- const area=document.getElementById("chatarea");
- const welcome=document.getElementById("welcome");
- if(welcome)welcome.remove();
-
- const box=document.createElement("div");
- box.className="message "+type;
- box.textContent=text;
- area.appendChild(box);
-
- if(type==="ai"){
-  const actions=document.createElement("div");
-  actions.className="actions";
-  actions.innerHTML=`
-   <button onclick="copyText(this)">▢</button>
-   <button onclick="this.style.color='#8b7bff'">👍</button>
-   <button onclick="this.style.color='#ff7777'">👎</button>
-   <button onclick="shareText(this)">↗</button>
-   <button onclick="readText(this)">🔊</button>
-   <button onclick="regenerate()">↻</button>`;
-  area.appendChild(actions);
- }
- area.scrollTop=area.scrollHeight;
- return box;
-}
-
-async function sendMessage(){
- if(controller){
-  controller.abort();
-  controller=null;
-  document.getElementById("send").textContent="➤";
-  return;
- }
-
- const input=document.getElementById("input");
- const text=input.value.trim();
- if(!text)return;
-
- input.value="";
- resizeInput();
-
- messages.push({role:"user",content:text});
- addMessage(text,"user");
-
- const loading=addMessage("Mixo is thinking...","ai");
- controller=new AbortController();
- const current=controller;
-
- document.getElementById("send").textContent="■";
-
- try{
-  const response=await fetch(API_URL,{
-   method:"POST",
-   headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({message:text,mode:mode}),
-   signal:current.signal
-  });
-
-  if(!response.ok)throw new Error("Server error: "+response.status);
-
-  const data=await response.json();
-  if(current!==controller)return;
-
-  const answer=data.reply||data.response||data.message||"No response received.";
-  loading.textContent=answer;
-  messages.push({role:"assistant",content:answer});
-  saveHistory(text);
- }catch(error){
-  if(error.name==="AbortError"){
-   loading.textContent="Response stopped.";
-  }else{
-   loading.textContent="Mixo AI is temporarily unavailable. Please try again.";
-   console.error(error);
-  }
- }finally{
-  if(current===controller){
-   controller=null;
-   document.getElementById("send").textContent="➤";
-  }
- }
-}
-
-function saveHistory(firstMessage){
- history.unshift({
-  title:firstMessage.slice(0,35),
-  date:new Date().toLocaleString()
- });
- history=history.slice(0,50);
- localStorage.setItem("mixoHistory",JSON.stringify(history));
-}
-
-function showHistory(){
- const area=document.getElementById("chatarea");
- area.innerHTML="<h2>Chat History</h2>";
- if(!history.length){
-  area.innerHTML+="<p style='color:#999;margin-top:20px'>No chats yet.</p>";
- }
- history.forEach(item=>{
-  const b=document.createElement("button");
-  b.className="sidebtn";
-  b.textContent="◷ "+item.title;
-  area.appendChild(b);
- });
- document.getElementById("sidebar").classList.remove("open");
- document.getElementById("overlay").classList.remove("show");
-}
-
-function searchChats(){
- const q=prompt("Search chats");
- if(!q)return;
- const results=history.filter(x=>x.title.toLowerCase().includes(q.toLowerCase()));
- alert(results.length?results.map(x=>x.title).join("\n"):"No chats found");
-}
-
-function showNotice(name){
- alert(name+" option is not connected yet.");
- document.getElementById("plusmenu").classList.add("hidden");
-}
-
-function copyText(btn){
- const text=btn.parentElement.previousElementSibling.textContent;
- navigator.clipboard.writeText(text);
- btn.textContent="✓";
-}
-
-function shareText(btn){
- const text=btn.parentElement.previousElementSibling.textContent;
- if(navigator.share)navigator.share({text});
- else navigator.clipboard.writeText(text);
-}
-
-function readText(btn){
- const text=btn.parentElement.previousElementSibling.textContent;
- speechSynthesis.cancel();
- speechSynthesis.speak(new SpeechSynthesisUtterance(text));
-}
-
-function regenerate(){
- alert("Start a new message to ask Mixo again.");
-}
-
-function voiceInput(){
- const Speech=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!Speech){
-  alert("Voice input is not supported in this browser.");
-  return;
- }
- if(recording){
-  recognition.stop();
-  return;
- }
- recognition=new Speech();
- recognition.lang="en-IN";
- recognition.interimResults=true;
- recognition.onstart=()=>{
-  recording=true;
-  document.getElementById("mic").classList.add("recording");
- };
- recognition.onresult=(event)=>{
-  let result="";
-  for(let i=0;i<event.results.length;i++)
-   result+=event.results[i][0].transcript;
-  document.getElementById("input").value=result;
-  resizeInput();
- };
- recognition.onend=()=>{
-  recording=false;
-  document.getElementById("mic").classList.remove("recording");
- };
- recognition.start();
-}
-</script>
-</body>
-</html>
+  <button class="sidebtn
