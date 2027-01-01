@@ -63,7 +63,7 @@ app.post("/chat", async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Mixo AI Error:", error.message);
+    console.error("Mixo AI Error:", error);
 
     res.status(500).json({
       error: "Mixo AI is temporarily unavailable."
